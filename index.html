@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模型 · 代码 · 作品集 — 李建科</title>
+<style>
+:root{--ink:#0e2b3d;--muted:#5f7c8c;--line:#dbe8f0;--blue:#12699f;--teal:#0f8b8d;--bg:#f3f8fb;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 26px;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(14,43,61,.08)}
+.brand{font-weight:700;letter-spacing:.5px;white-space:nowrap}
+.brand i{font-style:normal;color:var(--teal)}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navlinks a{padding:8px 14px;border-radius:999px;font-size:14px;color:#3f6379;text-decoration:none;transition:.2s}
+.navlinks a:hover{background:#e6f2f8;color:#0c4c74}
+.hero{position:relative;overflow:hidden;padding:92px 24px 76px;color:#fff;background:radial-gradient(720px 380px at 12% 0%,rgba(84,205,169,.38),transparent 62%),radial-gradient(620px 420px at 92% 110%,rgba(64,160,214,.35),transparent 60%),linear-gradient(135deg,#062f46 0%,#0a5473 46%,#0f8b8d 100%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);background-size:22px 22px;opacity:.35}
+.hero .wrap{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{font-size:12.5px;letter-spacing:.32em;opacity:.78}
+h1{font-size:clamp(34px,5.4vw,58px);margin:14px 0 14px;letter-spacing:.06em;font-weight:700}
+.lede{max-width:800px;font-size:17px;opacity:.93;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{padding:8px 15px;border-radius:999px;font-size:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26)}
+.chip b{font-weight:700;margin-right:4px}
+section{margin:0 auto;max-width:1240px;padding:60px 22px 6px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:14px}
+h2{font-size:27px;margin:0;letter-spacing:.02em}
+h2 em{font-style:normal;font-size:14px;color:var(--teal);margin-left:12px;letter-spacing:.06em}
+.count{color:#8aa3b1;font-size:13px;white-space:nowrap}
+.sec-note{color:var(--muted);font-size:14.5px;margin:14px 0 26px;max-width:940px}
+.subhead{display:flex;align-items:baseline;gap:12px;margin:38px 0 4px;padding-top:6px}
+.subhead h3{font-size:18px;margin:0;letter-spacing:.01em}
+.subhead .cnt{color:#8aa3b1;font-size:12.5px;margin-left:auto;white-space:nowrap}
+.subhead .meta{color:var(--muted);font-size:13px}
+.gallery{column-width:340px;column-gap:22px;margin-top:18px}
+.fold{background:#fff;border:1px solid rgba(14,43,61,.07);border-radius:16px;margin:16px 0;box-shadow:0 10px 30px rgba(13,43,62,.05);overflow:hidden}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px 22px;transition:background .2s}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:hover{background:#f4fafd}
+.fold .chev{width:16px;color:var(--teal);font-size:12px;transition:transform .2s;flex-shrink:0}
+.fold[open] .chev{transform:rotate(90deg)}
+.fold .fname{font-size:17px;font-weight:700;letter-spacing:.01em}
+.fold .fmeta{font-size:13px;color:var(--muted)}
+.fold .fcnt{margin-left:auto;font-size:12.5px;color:#8aa3b1;white-space:nowrap}
+.foldbody{padding:2px 22px 20px;border-top:1px solid var(--line)}
+.subtit{font-size:15px;margin:26px 0 0;letter-spacing:.01em}
+.subtit small{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:10px}
+.foldctl{display:flex;gap:8px;justify-content:flex-end;margin:0 0 4px}
+.foldctl button{border:1px solid rgba(18,105,159,.22);background:#fff;color:#20658f;font-size:12.5px;padding:7px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.foldctl button:hover{background:#e8f4fa}
+.codfold .foldbody{padding:0;border-top:1px solid var(--line)}
+.codfold pre{margin:0;padding:18px 20px;background:#0e2233;color:#d6e6f2;font:13px/1.62 "Cascadia Code","Consolas","Fira Code",monospace;max-height:66vh;overflow:auto;tab-size:4}
+.codfold[open] pre{max-height:66vh}
+.codefname{font-family:"Cascadia Code","Consolas","Fira Code",monospace;font-size:15px}
+.mini{border:1px solid rgba(18,105,159,.22);background:#fff;color:#20658f;font-size:12px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.mini:hover{background:#e8f4fa}
+.card{display:inline-block;width:100%;margin:0 0 22px;break-inside:avoid;-webkit-column-break-inside:avoid;background:var(--card);border-radius:16px;overflow:hidden;cursor:zoom-in;border:1px solid rgba(14,43,61,.06);box-shadow:0 10px 30px rgba(13,43,62,.06);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(13,43,62,.13)}
+.card img{display:block;width:100%;background:#fff}
+.card.tall img{max-height:560px;object-fit:cover;object-position:top center}
+.cap{padding:14px 16px 16px}
+.cap b{display:block;font-size:15px;letter-spacing:.01em}
+.cap span{display:block;margin-top:4px;color:#6a8797;font-size:12.5px}
+.codebox{background:#0e2233;border-radius:16px;overflow:hidden;margin:18px 0 26px;box-shadow:0 18px 40px rgba(10,34,51,.22)}
+.codehead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;background:#0b1b28;border-bottom:1px solid rgba(255,255,255,.06)}
+.codehead b{display:block;color:#d9ecf8;font-size:14.5px}
+.codehead span{display:block;color:#7f9cb0;font-size:12px;margin-top:2px}
+.codeact{display:flex;gap:8px;flex-shrink:0}
+.codeact button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#cfe4f2;font-size:12.5px;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.codeact button:hover{background:rgba(255,255,255,.16)}
+.codebox pre{margin:0;padding:18px 20px;max-height:420px;overflow:auto;font:13px/1.62 "Cascadia Code","Consolas","Fira Code",monospace;color:#d6e6f2;tab-size:4}
+.codebox.open pre{max-height:none}
+.codebox pre code{white-space:pre}
+.kw{color:#7fc4ff}.string{color:#9be29b}.comment{color:#77909f;font-style:italic}.num{color:#f0b86e}.fn{color:#ffe08a}
+footer{margin-top:48px;padding:42px 22px 54px;text-align:center;color:#7d97a6;font-size:13px;border-top:1px solid var(--line);background:#fff}
+footer b{color:#2b4c5e}
+.lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,23,35,.93);padding:26px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:92vw;max-height:78vh;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#e8f2f7;font-size:14.5px;padding:0 26px}
+.lb-cap small{display:block;color:#9fbccb;font-size:12.5px;margin-top:4px}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer;transition:.2s}
+.lb-btn:hover{background:rgba(255,255,255,.26)}
+.lb-prev{left:16px}.lb-next{right:16px}
+.lb-close{position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;cursor:pointer}
+@media (max-width:720px){
+  nav{padding:0 14px;height:54px}
+  .navlinks a{padding:6px 9px;font-size:13px}
+  .hero{padding:64px 18px 52px}
+  section{padding:44px 16px 4px}
+  .gallery{column-width:auto;column-count:1}
+  .lb-prev{left:6px}.lb-next{right:6px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">李建科 <i>· 模型与代码</i></div>
+  <div class="navlinks"><a href="#clean">清洗代码</a><a href="#models">建模作品</a><a href="#ml">机器学习</a></div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">职业规划大赛 · 学习实践</div>
+    <h1>模型 · 代码 · 作品集</h1>
+    <p class="lede">128 项政策、30 省面板、762 份问卷；9 场数学建模、近 200 张模型图；以及我亲手清洗数据的代码。</p>
+    <div class="chips"><span class="chip"><b>128</b> 项政策编码</span><span class="chip"><b>30</b> 省面板</span><span class="chip"><b>762</b> 份问卷</span><span class="chip"><b>9</b> 场数学建模</span><span class="chip"><b>209</b> 张图</span></div>
+  </div>
+</header>
+
+<section id="clean">
+  <div class="sec-head"><h2>数据清洗代码<em>Python · pandas</em></h2><div class="count">2 份源码 + 3 张截图</div></div>
+  <p class="sec-note">清洗不是“跑通”，是让每个数字来路清楚：统一省份/单位/百分号，数值化并记录缺失，按机构与年份对齐面板；校园网一套是对象化清洗，自带审计计数与报告。</p>
+  <details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">run_sgt_model.py</span><span class="fmeta">绿色金融政策文本与面板数据清洗 + SGT 建模（Python） · 503 行</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="kw">import</span> json
+<span class="kw">import</span> math
+<span class="kw">import</span> re
+<span class="kw">from</span> collections <span class="kw">import</span> Counter
+<span class="kw">from</span> itertools <span class="kw">import</span> combinations
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
+
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+
+SOURCE_DIR = <span class="fn">Path</span>(r<span class="string">&quot;D:\项目数据\政策与面板&quot;</span>)
+OUT_DIR = <span class="fn">Path</span>(r<span class="string">&quot;C:\Users\asus\Documents\Codex\2026-09-06\1-2-3-4-5-6\work\sgt_results&quot;</span>)
+OUT_DIR.<span class="fn">mkdir</span>(parents=<span class="kw">True</span>, exist_ok=<span class="kw">True</span>)
+
+POLICY_PATH = SOURCE_DIR / <span class="string">&quot;政策（最新）.xlsx&quot;</span>
+PANEL_PATH = SOURCE_DIR / <span class="string">&quot;分析数据.xlsx&quot;</span>
+
+
+<span class="kw">def</span> <span class="fn">normalize_province</span>(value):
+    text = <span class="fn">str</span>(value).<span class="fn">strip</span>()
+    text = re.<span class="fn">split</span>(r<span class="string">&quot;[（(]&quot;</span>, text)[<span class="num">0</span>]
+    <span class="kw">for</span> suffix <span class="kw">in</span> (
+        <span class="string">&quot;壮族自治区&quot;</span>,
+        <span class="string">&quot;回族自治区&quot;</span>,
+        <span class="string">&quot;维吾尔自治区&quot;</span>,
+        <span class="string">&quot;自治区&quot;</span>,
+        <span class="string">&quot;特别行政区&quot;</span>,
+        <span class="string">&quot;省&quot;</span>,
+        <span class="string">&quot;市&quot;</span>,
+    ):
+        <span class="kw">if</span> text.<span class="fn">endswith</span>(suffix):
+            text = text[: -<span class="fn">len</span>(suffix)]
+            <span class="kw">break</span>
+    <span class="kw">return</span> text.<span class="fn">strip</span>()
+
+
+<span class="kw">def</span> <span class="fn">numeric</span>(value):
+    <span class="kw">if</span> value <span class="kw">is</span> <span class="kw">None</span> <span class="kw">or</span> (<span class="fn">isinstance</span>(value, float) <span class="kw">and</span> math.<span class="fn">isnan</span>(value)):
+        <span class="kw">return</span> np.nan
+    <span class="kw">if</span> <span class="fn">isinstance</span>(value, (int, float, np.number)):
+        <span class="kw">return</span> <span class="fn">float</span>(value)
+    text = <span class="fn">str</span>(value).<span class="fn">strip</span>().<span class="fn">replace</span>(<span class="string">&quot;,&quot;</span>, <span class="string">&quot;&quot;</span>).<span class="fn">replace</span>(<span class="string">&quot;，&quot;</span>, <span class="string">&quot;&quot;</span>)
+    <span class="kw">if</span> text <span class="kw">in</span> {<span class="string">&quot;&quot;</span>, <span class="string">&quot;-&quot;</span>, <span class="string">&quot;—&quot;</span>, <span class="string">&quot;--&quot;</span>, <span class="string">&quot;无&quot;</span>, <span class="string">&quot;暂无&quot;</span>}:
+        <span class="kw">return</span> np.nan
+    is_percent = text.<span class="fn">endswith</span>(<span class="string">&quot;%&quot;</span>)
+    text = text.<span class="fn">rstrip</span>(<span class="string">&quot;%&quot;</span>)
+    match = re.<span class="fn">search</span>(r<span class="string">&quot;-?\d+(?:\.\d+)?&quot;</span>, text)
+    <span class="kw">if</span> <span class="kw">not</span> match:
+        <span class="kw">return</span> np.nan
+    result = <span class="fn">float</span>(match.<span class="fn">group</span>())
+    <span class="kw">return</span> result / <span class="num">100</span> <span class="kw">if</span> is_percent <span class="kw">else</span> result
+
+
+<span class="kw">def</span> <span class="fn">entropy</span>(values):
+    array = np.<span class="fn">asarray</span>(values, dtype=float)
+    total = array.<span class="fn">sum</span>()
+    <span class="kw">if</span> total &lt;= <span class="num">0</span>:
+        <span class="kw">return</span> <span class="num">0.0</span>
+    shares = array[array &gt; <span class="num">0</span>] / total
+    <span class="kw">if</span> <span class="fn">len</span>(shares) &lt;= <span class="num">1</span>:
+        <span class="kw">return</span> <span class="num">0.0</span>
+    <span class="kw">return</span> <span class="fn">float</span>(-(shares * np.<span class="fn">log</span>(shares)).<span class="fn">sum</span>())
+
+
+<span class="kw">def</span> <span class="fn">cosine</span>(left, right):
+    left = np.<span class="fn">asarray</span>(left, dtype=float)
+    right = np.<span class="fn">asarray</span>(right, dtype=float)
+    denominator = np.linalg.<span class="fn">norm</span>(left) * np.linalg.<span class="fn">norm</span>(right)
+    <span class="kw">if</span> denominator &lt;= 1e-<span class="num">12</span>:
+        <span class="kw">return</span> <span class="num">0.0</span>
+    <span class="kw">return</span> <span class="fn">float</span>(np.<span class="fn">dot</span>(left, right) / denominator)
+
+
+CHINESE_NUMERALS = {
+    <span class="string">&quot;一&quot;</span>: <span class="num">1</span>,
+    <span class="string">&quot;二&quot;</span>: <span class="num">2</span>,
+    <span class="string">&quot;三&quot;</span>: <span class="num">3</span>,
+    <span class="string">&quot;四&quot;</span>: <span class="num">4</span>,
+    <span class="string">&quot;五&quot;</span>: <span class="num">5</span>,
+    <span class="string">&quot;六&quot;</span>: <span class="num">6</span>,
+    <span class="string">&quot;七&quot;</span>: <span class="num">7</span>,
+    <span class="string">&quot;八&quot;</span>: <span class="num">8</span>,
+    <span class="string">&quot;九&quot;</span>: <span class="num">9</span>,
+    <span class="string">&quot;十&quot;</span>: <span class="num">10</span>,
+}
+
+
+<span class="kw">def</span> <span class="fn">agency_count_hint</span>(text):
+    match = re.<span class="fn">search</span>(r<span class="string">&quot;等\s*([一二三四五六七八九十\d]+)\s*(?:个)?(?:部门|单位|机构)&quot;</span>, text)
+    <span class="kw">if</span> <span class="kw">not</span> match:
+        <span class="kw">return</span> <span class="num">1</span>
+    token = match.<span class="fn">group</span>(<span class="num">1</span>)
+    <span class="kw">if</span> token.<span class="fn">isdigit</span>():
+        <span class="kw">return</span> <span class="fn">max</span>(<span class="num">1</span>, <span class="fn">int</span>(token))
+    <span class="kw">if</span> token == <span class="string">&quot;十&quot;</span>:
+        <span class="kw">return</span> <span class="num">10</span>
+    <span class="kw">if</span> <span class="fn">len</span>(token) == <span class="num">2</span> <span class="kw">and</span> token[<span class="num">0</span>] == <span class="string">&quot;十&quot;</span>:
+        <span class="kw">return</span> <span class="num">10</span> + CHINESE_NUMERALS.<span class="fn">get</span>(token[<span class="num">1</span>], <span class="num">0</span>)
+    <span class="kw">if</span> <span class="fn">len</span>(token) == <span class="num">2</span> <span class="kw">and</span> token[<span class="num">1</span>] == <span class="string">&quot;十&quot;</span>:
+        <span class="kw">return</span> CHINESE_NUMERALS.<span class="fn">get</span>(token[<span class="num">0</span>], <span class="num">0</span>) * <span class="num">10</span>
+    <span class="kw">return</span> <span class="fn">max</span>(CHINESE_NUMERALS.<span class="fn">get</span>(character, <span class="num">0</span>) <span class="kw">for</span> character <span class="kw">in</span> token)
+
+
+<span class="kw">def</span> <span class="fn">parse_agencies</span>(value):
+    <span class="kw">if</span> value <span class="kw">is</span> <span class="kw">None</span> <span class="kw">or</span> (<span class="fn">isinstance</span>(value, float) <span class="kw">and</span> math.<span class="fn">isnan</span>(value)):
+        <span class="kw">return</span> [<span class="string">&quot;发文单位缺失&quot;</span>], <span class="num">1</span>
+    text = re.<span class="fn">sub</span>(r<span class="string">&quot;\s+&quot;</span>, <span class="string">&quot;&quot;</span>, <span class="fn">str</span>(value))
+    text = re.<span class="fn">sub</span>(r<span class="string">&quot;[（(].*?[）)]&quot;</span>, <span class="string">&quot;&quot;</span>, text)
+    text = re.<span class="fn">split</span>(r<span class="string">&quot;(?:[〔\[]?20\d{2}[〕\]]?|\d{4})&quot;</span>, text)[<span class="num">0</span>]
+    parts = re.<span class="fn">split</span>(r<span class="string">&quot;、|，|,|；|;|/|与|和|及&quot;</span>, text)
+    parts = [part.<span class="fn">strip</span>(<span class="string">&quot;：:。 &quot;</span>) <span class="kw">for</span> part <span class="kw">in</span> parts <span class="kw">if</span> <span class="fn">len</span>(part.<span class="fn">strip</span>(<span class="string">&quot;：:。 &quot;</span>)) &gt;= <span class="num">3</span>]
+    agency_like = [
+        part
+        <span class="kw">for</span> part <span class="kw">in</span> parts
+        <span class="kw">if</span> re.<span class="fn">search</span>(r<span class="string">&quot;部|委|厅|局|政府|银行|管理|办公室|监管|中心|协会|署&quot;</span>, part)
+    ]
+    <span class="kw">if</span> <span class="kw">not</span> agency_like:
+        agency_like = [text[:<span class="num">40</span>] <span class="kw">or</span> <span class="string">&quot;发文单位缺失&quot;</span>]
+    hint = <span class="fn">max</span>(<span class="fn">len</span>(agency_like), <span class="fn">agency_count_hint</span>(<span class="fn">str</span>(value)))
+    <span class="kw">return</span> agency_like, hint
+
+
+<span class="kw">def</span> <span class="fn">make_title_tfidf</span>(titles):
+    docs = []
+    <span class="kw">for</span> title <span class="kw">in</span> titles:
+        cleaned = re.<span class="fn">sub</span>(r<span class="string">&quot;[^\u4e00-\u9fffA-Za-z0-9]&quot;</span>, <span class="string">&quot;&quot;</span>, <span class="fn">str</span>(title))
+        grams = [cleaned[index : index + <span class="num">2</span>] <span class="kw">for</span> index <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">max</span>(<span class="num">0</span>, <span class="fn">len</span>(cleaned) - <span class="num">1</span>))]
+        docs.<span class="fn">append</span>(<span class="fn">Counter</span>(grams))
+    vocabulary = <span class="fn">sorted</span>({gram <span class="kw">for</span> document <span class="kw">in</span> docs <span class="kw">for</span> gram <span class="kw">in</span> document})
+    index = {gram: position <span class="kw">for</span> position, gram <span class="kw">in</span> <span class="fn">enumerate</span>(vocabulary)}
+    document_frequency = <span class="fn">Counter</span>(gram <span class="kw">for</span> document <span class="kw">in</span> docs <span class="kw">for</span> gram <span class="kw">in</span> document)
+    idf = {
+        gram: math.<span class="fn">log</span>((<span class="fn">len</span>(docs) + <span class="num">1</span>) / (document_frequency[gram] + <span class="num">1</span>)) + <span class="num">1</span>
+        <span class="kw">for</span> gram <span class="kw">in</span> vocabulary
+    }
+    matrix = np.<span class="fn">zeros</span>((<span class="fn">len</span>(docs), <span class="fn">len</span>(vocabulary)), dtype=float)
+    <span class="kw">for</span> row, document <span class="kw">in</span> <span class="fn">enumerate</span>(docs):
+        total = <span class="fn">max</span>(<span class="num">1</span>, <span class="fn">sum</span>(document.<span class="fn">values</span>()))
+        <span class="kw">for</span> gram, count <span class="kw">in</span> document.<span class="fn">items</span>():
+            matrix[row, index[gram]] = count / total * idf[gram]
+    norms = np.linalg.<span class="fn">norm</span>(matrix, axis=<span class="num">1</span>, keepdims=<span class="kw">True</span>)
+    matrix = np.<span class="fn">divide</span>(matrix, norms, out=np.<span class="fn">zeros_like</span>(matrix), where=norms &gt; <span class="num">0</span>)
+    <span class="kw">return</span> matrix
+
+
+<span class="kw">def</span> <span class="fn">load_policy_data</span>():
+    frame = pd.<span class="fn">read_excel</span>(POLICY_PATH, sheet_name=<span class="string">&quot;打分主表&quot;</span>)
+    frame = frame.<span class="fn">rename</span>(
+        columns={
+            <span class="string">&quot;所属省份地区&quot;</span>: <span class="string">&quot;region_raw&quot;</span>,
+            <span class="string">&quot;政策名称&quot;</span>: <span class="string">&quot;title&quot;</span>,
+            <span class="string">&quot;发文单位&quot;</span>: <span class="string">&quot;agency_raw&quot;</span>,
+            <span class="string">&quot;发文日期&quot;</span>: <span class="string">&quot;year&quot;</span>,
+            <span class="string">&quot;力度（p）&quot;</span>: <span class="string">&quot;force&quot;</span>,
+        }
+    )
+    frame[<span class="string">&quot;region&quot;</span>] = frame[<span class="string">&quot;region_raw&quot;</span>].<span class="fn">map</span>(normalize_province)
+    frame[<span class="string">&quot;year&quot;</span>] = frame[<span class="string">&quot;year&quot;</span>].<span class="fn">map</span>(numeric).<span class="fn">astype</span>(int)
+    target_columns = [f<span class="string">&quot;G{index}得分&quot;</span> <span class="kw">for</span> index <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">6</span>)]
+    measure_columns = [f<span class="string">&quot;M{index}得分&quot;</span> <span class="kw">for</span> index <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, <span class="num">5</span>)]
+    frame[<span class="string">&quot;target_vector&quot;</span>] = frame[target_columns].<span class="fn">apply</span>(
+        <span class="kw">lambda</span> row: np.<span class="fn">asarray</span>([<span class="fn">numeric</span>(value) <span class="kw">for</span> value <span class="kw">in</span> row], dtype=float) / <span class="num">5.0</span>,
+        axis=<span class="num">1</span>,
+    )
+    frame[<span class="string">&quot;measure_vector&quot;</span>] = frame[measure_columns].<span class="fn">apply</span>(
+        <span class="kw">lambda</span> row: np.<span class="fn">asarray</span>([<span class="fn">numeric</span>(value) <span class="kw">for</span> value <span class="kw">in</span> row], dtype=float) / <span class="num">5.0</span>,
+        axis=<span class="num">1</span>,
+    )
+    parsed = frame[<span class="string">&quot;agency_raw&quot;</span>].<span class="fn">map</span>(parse_agencies)
+    frame[<span class="string">&quot;agencies&quot;</span>] = parsed.<span class="fn">map</span>(<span class="kw">lambda</span> value: value[<span class="num">0</span>])
+    frame[<span class="string">&quot;agency_count&quot;</span>] = parsed.<span class="fn">map</span>(<span class="kw">lambda</span> value: value[<span class="num">1</span>])
+    title_keywords = re.<span class="fn">compile</span>(r<span class="string">&quot;实施|办法|细则|方案|条例|标准|行动|评价|考核|监管|目录|指引|试点&quot;</span>)
+    frame[<span class="string">&quot;title_concreteness&quot;</span>] = frame[<span class="string">&quot;title&quot;</span>].<span class="fn">map</span>(<span class="kw">lambda</span> value: <span class="num">1.0</span> <span class="kw">if</span> title_keywords.<span class="fn">search</span>(<span class="fn">str</span>(value)) <span class="kw">else</span> <span class="num">0.45</span>)
+    frame[<span class="string">&quot;tfidf_row&quot;</span>] = <span class="fn">list</span>(<span class="fn">make_title_tfidf</span>(frame[<span class="string">&quot;title&quot;</span>].<span class="fn">tolist</span>()))
+    <span class="kw">return</span> frame
+
+
+<span class="kw">def</span> <span class="fn">weighted_centroid_similarity</span>(matrix, weights):
+    <span class="kw">if</span> <span class="fn">len</span>(matrix) == <span class="num">1</span>:
+        <span class="kw">return</span> <span class="num">1.0</span>
+    centroid = np.<span class="fn">average</span>(matrix, axis=<span class="num">0</span>, weights=weights)
+    similarities = [<span class="fn">cosine</span>(row, centroid) <span class="kw">for</span> row <span class="kw">in</span> matrix]
+    <span class="kw">return</span> <span class="fn">float</span>(np.<span class="fn">average</span>(similarities, weights=weights))
+
+
+<span class="kw">def</span> <span class="fn">stock_dimensions</span>(policy, province, year, window=<span class="num">3</span>):
+    eligible = policy[
+        (policy[<span class="string">&quot;year&quot;</span>] &lt;= year)
+        &amp; (policy[<span class="string">&quot;year&quot;</span>] &gt;= year - window + <span class="num">1</span>)
+        &amp; ((policy[<span class="string">&quot;region&quot;</span>] == <span class="string">&quot;全国&quot;</span>) | (policy[<span class="string">&quot;region&quot;</span>] == province))
+    ].<span class="fn">copy</span>()
+    <span class="kw">if</span> eligible.empty:
+        <span class="kw">return</span> <span class="kw">None</span>
+    weights = np.<span class="fn">exp</span>(-<span class="num">0.45</span> * (year - eligible[<span class="string">&quot;year&quot;</span>].<span class="fn">to_numpy</span>(dtype=float)))
+    target_matrix = np.<span class="fn">vstack</span>(eligible[<span class="string">&quot;target_vector&quot;</span>].<span class="fn">to_numpy</span>())
+    title_matrix = np.<span class="fn">vstack</span>(eligible[<span class="string">&quot;tfidf_row&quot;</span>].<span class="fn">to_numpy</span>())
+    measure_matrix = np.<span class="fn">vstack</span>(eligible[<span class="string">&quot;measure_vector&quot;</span>].<span class="fn">to_numpy</span>())
+    target_similarity = <span class="fn">weighted_centroid_similarity</span>(target_matrix, weights)
+    title_similarity = <span class="fn">weighted_centroid_similarity</span>(title_matrix, weights)
+    alignment = <span class="num">0.75</span> * target_similarity + <span class="num">0.25</span> * title_similarity
+
+    measure_total = np.<span class="fn">average</span>(measure_matrix, axis=<span class="num">0</span>, weights=weights)
+    measure_entropy = <span class="fn">entropy</span>(measure_total) / math.<span class="fn">log</span>(<span class="num">4</span>)
+    <span class="kw">if</span> <span class="fn">len</span>(measure_matrix) &gt; <span class="num">1</span>:
+        pair_values = []
+        pair_weights = []
+        <span class="kw">for</span> left, right <span class="kw">in</span> <span class="fn">combinations</span>(<span class="fn">range</span>(<span class="fn">len</span>(measure_matrix)), <span class="num">2</span>):
+            pair_values.<span class="fn">append</span>(<span class="num">1.0</span> - <span class="fn">cosine</span>(measure_matrix[left], measure_matrix[right]))
+            pair_weights.<span class="fn">append</span>(weights[left] * weights[right])
+        nonredundancy = <span class="fn">float</span>(np.<span class="fn">average</span>(pair_values, weights=pair_weights))
+    <span class="kw">else</span>:
+        nonredundancy = <span class="num">0.5</span>
+    complementarity = <span class="num">0.7</span> * measure_entropy + <span class="num">0.3</span> * nonredundancy
+
+    joint = np.<span class="fn">asarray</span>([count &gt;= <span class="num">2</span> <span class="kw">for</span> count <span class="kw">in</span> eligible[<span class="string">&quot;agency_count&quot;</span>]], dtype=float)
+    joint_share = <span class="fn">float</span>(np.<span class="fn">average</span>(joint, weights=weights))
+    explicit_agencies = <span class="fn">sorted</span>({agency <span class="kw">for</span> agencies <span class="kw">in</span> eligible[<span class="string">&quot;agencies&quot;</span>] <span class="kw">for</span> agency <span class="kw">in</span> agencies})
+    edge_set = <span class="fn">set</span>()
+    <span class="kw">for</span> agencies <span class="kw">in</span> eligible[<span class="string">&quot;agencies&quot;</span>]:
+        <span class="kw">for</span> left, right <span class="kw">in</span> <span class="fn">combinations</span>(<span class="fn">sorted</span>(<span class="fn">set</span>(agencies)), <span class="num">2</span>):
+            edge_set.<span class="fn">add</span>((left, right))
+    nodes = <span class="fn">len</span>(explicit_agencies)
+    density = <span class="num">2</span> * <span class="fn">len</span>(edge_set) / (nodes * (nodes - <span class="num">1</span>)) <span class="kw">if</span> nodes &gt; <span class="num">1</span> <span class="kw">else</span> <span class="num">0.0</span>
+    issuer_diversity = math.<span class="fn">log1p</span>(nodes)
+
+    policy_executability = []
+    <span class="kw">for</span> _, row <span class="kw">in</span> eligible.<span class="fn">iterrows</span>():
+        measures = row[<span class="string">&quot;measure_vector&quot;</span>]
+        coverage = <span class="fn">float</span>(np.<span class="fn">count_nonzero</span>(measures &gt; <span class="num">0</span>) / <span class="num">4</span>)
+        depth = <span class="fn">float</span>(np.<span class="fn">mean</span>(measures))
+        force = <span class="fn">min</span>(<span class="fn">max</span>(<span class="fn">float</span>(row[<span class="string">&quot;force&quot;</span>]) / <span class="num">6.0</span>, <span class="num">0</span>), <span class="num">1</span>)
+        policy_executability.<span class="fn">append</span>(
+            <span class="num">0.35</span> * coverage + <span class="num">0.25</span> * depth + <span class="num">0.20</span> * force + <span class="num">0.20</span> * row[<span class="string">&quot;title_concreteness&quot;</span>]
+        )
+    executability = <span class="fn">float</span>(np.<span class="fn">average</span>(policy_executability, weights=weights))
+    local_count = <span class="fn">int</span>((eligible[<span class="string">&quot;region&quot;</span>] == province).<span class="fn">sum</span>())
+    <span class="kw">return</span> {
+        <span class="string">&quot;province&quot;</span>: province,
+        <span class="string">&quot;year&quot;</span>: year,
+        <span class="string">&quot;A&quot;</span>: alignment,
+        <span class="string">&quot;C&quot;</span>: complementarity,
+        <span class="string">&quot;N_joint&quot;</span>: joint_share,
+        <span class="string">&quot;N_density_raw&quot;</span>: density,
+        <span class="string">&quot;N_diversity_raw&quot;</span>: issuer_diversity,
+        <span class="string">&quot;E&quot;</span>: executability,
+        <span class="string">&quot;active_policy_count&quot;</span>: <span class="fn">int</span>(<span class="fn">len</span>(eligible)),
+        <span class="string">&quot;local_policy_count&quot;</span>: local_count,
+    }
+
+
+<span class="kw">def</span> <span class="fn">minmax</span>(series):
+    minimum = series.<span class="fn">min</span>()
+    maximum = series.<span class="fn">max</span>()
+    <span class="kw">if</span> maximum - minimum &lt;= 1e-<span class="num">12</span>:
+        <span class="kw">return</span> pd.<span class="fn">Series</span>(np.<span class="fn">full</span>(<span class="fn">len</span>(series), <span class="num">0.5</span>), index=series.index)
+    <span class="kw">return</span> (series - minimum) / (maximum - minimum)
+
+
+<span class="kw">def</span> <span class="fn">build_sgi_panel</span>(policy, provinces, years, window=<span class="num">3</span>):
+    rows = []
+    <span class="kw">for</span> province <span class="kw">in</span> provinces:
+        <span class="kw">for</span> year <span class="kw">in</span> years:
+            result = <span class="fn">stock_dimensions</span>(policy, province, year, window=window)
+            <span class="kw">if</span> result:
+                rows.<span class="fn">append</span>(result)
+    frame = pd.<span class="fn">DataFrame</span>(rows)
+    frame[<span class="string">&quot;N&quot;</span>] = (
+        <span class="num">0.55</span> * frame[<span class="string">&quot;N_joint&quot;</span>]
+        + <span class="num">0.25</span> * <span class="fn">minmax</span>(frame[<span class="string">&quot;N_diversity_raw&quot;</span>])
+        + <span class="num">0.20</span> * <span class="fn">minmax</span>(frame[<span class="string">&quot;N_density_raw&quot;</span>])
+    )
+    dimensions = frame[[<span class="string">&quot;A&quot;</span>, <span class="string">&quot;C&quot;</span>, <span class="string">&quot;N&quot;</span>, <span class="string">&quot;E&quot;</span>]].<span class="fn">clip</span>(lower=<span class="num">0.05</span>, upper=<span class="num">1</span>)
+    frame[<span class="string">&quot;SGI&quot;</span>] = <span class="num">100</span> * np.<span class="fn">exp</span>(np.<span class="fn">log</span>(dimensions).<span class="fn">mean</span>(axis=<span class="num">1</span>))
+    frame[<span class="string">&quot;SGI_arithmetic&quot;</span>] = <span class="num">100</span> * dimensions.<span class="fn">mean</span>(axis=<span class="num">1</span>)
+    <span class="kw">for</span> column <span class="kw">in</span> [<span class="string">&quot;A&quot;</span>, <span class="string">&quot;C&quot;</span>, <span class="string">&quot;N&quot;</span>, <span class="string">&quot;E&quot;</span>]:
+        frame[column] *= <span class="num">100</span>
+    <span class="kw">return</span> frame
+
+
+<span class="kw">def</span> <span class="fn">load_panel_data</span>():
+    rows = []
+    book = pd.<span class="fn">ExcelFile</span>(PANEL_PATH)
+    <span class="kw">for</span> sheet <span class="kw">in</span> book.sheet_names:
+        <span class="kw">if</span> <span class="kw">not</span> re.<span class="fn">fullmatch</span>(r<span class="string">&quot;20\d{2}&quot;</span>, <span class="fn">str</span>(sheet)):
+            <span class="kw">continue</span>
+        year = <span class="fn">int</span>(sheet)
+        raw = pd.<span class="fn">read_excel</span>(PANEL_PATH, sheet_name=sheet)
+        <span class="kw">for</span> _, record <span class="kw">in</span> raw.<span class="fn">iterrows</span>():
+            province_value = record.<span class="fn">get</span>(<span class="string">&quot;省份&quot;</span>)
+            <span class="kw">if</span> pd.<span class="fn">isna</span>(province_value):
+                <span class="kw">continue</span>
+            row = {<span class="string">&quot;province&quot;</span>: <span class="fn">normalize_province</span>(province_value), <span class="string">&quot;year&quot;</span>: year}
+            <span class="kw">for</span> column <span class="kw">in</span> raw.columns:
+                row[<span class="fn">str</span>(column).<span class="fn">strip</span>()] = <span class="fn">numeric</span>(record[column])
+            rows.<span class="fn">append</span>(row)
+    frame = pd.<span class="fn">DataFrame</span>(rows)
+    wind_column = <span class="fn">next</span>(column <span class="kw">for</span> column <span class="kw">in</span> frame.columns <span class="kw">if</span> column.<span class="fn">startswith</span>(<span class="string">&quot;风光发电量&quot;</span>))
+    frame[<span class="string">&quot;windsolar_share&quot;</span>] = frame[wind_column] / frame[<span class="string">&quot;发电量&quot;</span>]
+    frame[<span class="string">&quot;coal_intensity&quot;</span>] = frame[<span class="string">&quot;煤炭消费量（百万吨）&quot;</span>] * <span class="num">10000</span> / frame[<span class="string">&quot;GDP(亿元）&quot;</span>]
+    frame[<span class="string">&quot;financial_development&quot;</span>] = (
+        frame[<span class="string">&quot;金融机构存款余额&quot;</span>] + frame[<span class="string">&quot;金融机构贷款余额&quot;</span>]
+    ) / frame[<span class="string">&quot;GDP(亿元）&quot;</span>]
+    frame[<span class="string">&quot;industrial_share&quot;</span>] = frame[<span class="string">&quot;第二产业增加值(亿元)&quot;</span>] / frame[<span class="string">&quot;GDP(亿元）&quot;</span>]
+    frame[<span class="string">&quot;fiscal_intensity&quot;</span>] = frame[<span class="string">&quot;地方财政一般预算支出(亿元)&quot;</span>] / frame[<span class="string">&quot;GDP(亿元）&quot;</span>]
+    frame[<span class="string">&quot;log_gdp_per_capita&quot;</span>] = np.<span class="fn">log</span>(frame[<span class="string">&quot;人均GDP（元/人）&quot;</span>].<span class="fn">clip</span>(lower=<span class="num">1</span>))
+    frame[<span class="string">&quot;log_green_patents&quot;</span>] = np.<span class="fn">log1p</span>(frame[<span class="string">&quot;绿色专利获得数&quot;</span>].<span class="fn">clip</span>(lower=<span class="num">0</span>))
+    <span class="kw">if</span> frame[<span class="string">&quot;城镇化率&quot;</span>].<span class="fn">median</span>(skipna=<span class="kw">True</span>) &gt; <span class="num">1.5</span>:
+        frame[<span class="string">&quot;urbanization&quot;</span>] = frame[<span class="string">&quot;城镇化率&quot;</span>] / <span class="num">100</span>
+    <span class="kw">else</span>:
+        frame[<span class="string">&quot;urbanization&quot;</span>] = frame[<span class="string">&quot;城镇化率&quot;</span>]
+    <span class="kw">return</span> frame
+
+
+<span class="kw">def</span> <span class="fn">zscore</span>(series):
+    standard = series.<span class="fn">std</span>(ddof=<span class="num">0</span>)
+    <span class="kw">if</span> standard &lt;= 1e-<span class="num">12</span>:
+        <span class="kw">return</span> series * <span class="num">0</span>
+    <span class="kw">return</span> (series - series.<span class="fn">mean</span>()) / standard
+
+
+<span class="kw">def</span> <span class="fn">twoway_demean</span>(frame, columns):
+    result = pd.<span class="fn">DataFrame</span>(index=frame.index)
+    <span class="kw">for</span> column <span class="kw">in</span> columns:
+        values = frame[column]
+        result[column] = (
+            values
+            - frame.<span class="fn">groupby</span>(<span class="string">&quot;province&quot;</span>)[column].<span class="fn">transform</span>(<span class="string">&quot;mean&quot;</span>)
+            - frame.<span class="fn">groupby</span>(<span class="string">&quot;year&quot;</span>)[column].<span class="fn">transform</span>(<span class="string">&quot;mean&quot;</span>)
+            + values.<span class="fn">mean</span>()
+        )
+    <span class="kw">return</span> result
+
+
+<span class="kw">def</span> <span class="fn">cluster_fe_regression</span>(data, outcome, predictors):
+    columns = [outcome] + predictors
+    frame = data[[<span class="string">&quot;province&quot;</span>, <span class="string">&quot;year&quot;</span>] + columns].<span class="fn">dropna</span>().<span class="fn">copy</span>()
+    <span class="kw">for</span> column <span class="kw">in</span> columns:
+        frame[column] = <span class="fn">zscore</span>(frame[column])
+    demeaned = <span class="fn">twoway_demean</span>(frame, columns)
+    y = demeaned[outcome].<span class="fn">to_numpy</span>(dtype=float)
+    x = demeaned[predictors].<span class="fn">to_numpy</span>(dtype=float)
+    keep = np.<span class="fn">std</span>(x, axis=<span class="num">0</span>) &gt; 1e-<span class="num">10</span>
+    x = x[:, keep]
+    predictor_names = [name <span class="kw">for</span> name, flag <span class="kw">in</span> <span class="fn">zip</span>(predictors, keep) <span class="kw">if</span> flag]
+    beta = np.linalg.<span class="fn">pinv</span>(x.T @ x) @ (x.T @ y)
+    residual = y - x @ beta
+    groups = frame[<span class="string">&quot;province&quot;</span>].<span class="fn">to_numpy</span>()
+    unique_groups = np.<span class="fn">unique</span>(groups)
+    meat = np.<span class="fn">zeros</span>((x.shape[<span class="num">1</span>], x.shape[<span class="num">1</span>]))
+    <span class="kw">for</span> group <span class="kw">in</span> unique_groups:
+        selected = groups == group
+        score = x[selected].T @ residual[selected]
+        meat += np.<span class="fn">outer</span>(score, score)
+    bread = np.linalg.<span class="fn">pinv</span>(x.T @ x)
+    n, k = x.shape
+    g = <span class="fn">len</span>(unique_groups)
+    correction = (g / (g - <span class="num">1</span>)) * ((n - <span class="num">1</span>) / <span class="fn">max</span>(<span class="num">1</span>, n - k)) <span class="kw">if</span> g &gt; <span class="num">1</span> <span class="kw">else</span> <span class="num">1</span>
+    covariance = correction * bread @ meat @ bread
+    standard_errors = np.<span class="fn">sqrt</span>(np.<span class="fn">maximum</span>(np.<span class="fn">diag</span>(covariance), <span class="num">0</span>))
+    t_values = np.<span class="fn">divide</span>(beta, standard_errors, out=np.<span class="fn">zeros_like</span>(beta), where=standard_errors &gt; <span class="num">0</span>)
+    p_values = np.<span class="fn">asarray</span>([math.<span class="fn">erfc</span>(<span class="fn">abs</span>(value) / math.<span class="fn">sqrt</span>(<span class="num">2</span>)) <span class="kw">for</span> value <span class="kw">in</span> t_values])
+    centered = y - y.<span class="fn">mean</span>()
+    r_squared = <span class="num">1</span> - (residual @ residual) / (centered @ centered) <span class="kw">if</span> centered @ centered &gt; <span class="num">0</span> <span class="kw">else</span> np.nan
+    rows = []
+    <span class="kw">for</span> name, coefficient, standard_error, t_value, p_value <span class="kw">in</span> <span class="fn">zip</span>(
+        predictor_names, beta, standard_errors, t_values, p_values
+    ):
+        rows.<span class="fn">append</span>(
+            {
+                <span class="string">&quot;variable&quot;</span>: name,
+                <span class="string">&quot;coefficient_std&quot;</span>: <span class="fn">float</span>(coefficient),
+                <span class="string">&quot;cluster_se&quot;</span>: <span class="fn">float</span>(standard_error),
+                <span class="string">&quot;t&quot;</span>: <span class="fn">float</span>(t_value),
+                <span class="string">&quot;p_normal&quot;</span>: <span class="fn">float</span>(p_value),
+            }
+        )
+    <span class="kw">return</span> {
+        <span class="string">&quot;outcome&quot;</span>: outcome,
+        <span class="string">&quot;n&quot;</span>: <span class="fn">int</span>(n),
+        <span class="string">&quot;province_groups&quot;</span>: <span class="fn">int</span>(g),
+        <span class="string">&quot;within_r2&quot;</span>: <span class="fn">float</span>(r_squared),
+        <span class="string">&quot;coefficients&quot;</span>: rows,
+    }
+
+
+policy = <span class="fn">load_policy_data</span>()
+panel = <span class="fn">load_panel_data</span>()
+provinces = <span class="fn">sorted</span>(panel[<span class="string">&quot;province&quot;</span>].<span class="fn">dropna</span>().<span class="fn">unique</span>().<span class="fn">tolist</span>())
+years = <span class="fn">sorted</span>(panel[<span class="string">&quot;year&quot;</span>].<span class="fn">unique</span>().<span class="fn">tolist</span>())
+sgi = <span class="fn">build_sgi_panel</span>(policy, provinces, years, window=<span class="num">3</span>)
+merged = panel.<span class="fn">merge</span>(sgi, on=[<span class="string">&quot;province&quot;</span>, <span class="string">&quot;year&quot;</span>], how=<span class="string">&quot;left&quot;</span>).<span class="fn">sort_values</span>([<span class="string">&quot;province&quot;</span>, <span class="string">&quot;year&quot;</span>])
+
+<span class="kw">for</span> column <span class="kw">in</span> [<span class="string">&quot;SGI&quot;</span>, <span class="string">&quot;financial_development&quot;</span>]:
+    merged[f<span class="string">&quot;{column}_lag&quot;</span>] = merged.<span class="fn">groupby</span>(<span class="string">&quot;province&quot;</span>)[column].<span class="fn">shift</span>(<span class="num">1</span>)
+merged[<span class="string">&quot;sgi_fd_interaction&quot;</span>] = <span class="fn">zscore</span>(merged[<span class="string">&quot;SGI_lag&quot;</span>]) * <span class="fn">zscore</span>(merged[<span class="string">&quot;financial_development_lag&quot;</span>])
+
+predictors = [<span class="string">&quot;SGI_lag&quot;</span>, <span class="string">&quot;urbanization&quot;</span>, <span class="string">&quot;industrial_share&quot;</span>, <span class="string">&quot;log_gdp_per_capita&quot;</span>]
+regressions = [
+    <span class="fn">cluster_fe_regression</span>(merged, <span class="string">&quot;windsolar_share&quot;</span>, predictors),
+]
+
+trend = (
+    merged.<span class="fn">groupby</span>(<span class="string">&quot;year&quot;</span>)
+    .<span class="fn">agg</span>(
+        SGI=(<span class="string">&quot;SGI&quot;</span>, <span class="string">&quot;mean&quot;</span>),
+        windsolar_share=(<span class="string">&quot;windsolar_share&quot;</span>, <span class="string">&quot;mean&quot;</span>),
+        coal_intensity=(<span class="string">&quot;coal_intensity&quot;</span>, <span class="string">&quot;mean&quot;</span>),
+        financial_development=(<span class="string">&quot;financial_development&quot;</span>, <span class="string">&quot;mean&quot;</span>),
+    )
+    .<span class="fn">reset_index</span>()
+)
+
+latest = sgi[sgi[<span class="string">&quot;year&quot;</span>] == <span class="fn">max</span>(years)].<span class="fn">copy</span>()
+latest[<span class="string">&quot;rank&quot;</span>] = latest[<span class="string">&quot;SGI&quot;</span>].<span class="fn">rank</span>(method=<span class="string">&quot;min&quot;</span>, ascending=<span class="kw">False</span>).<span class="fn">astype</span>(int)
+latest = latest.<span class="fn">sort_values</span>([<span class="string">&quot;rank&quot;</span>, <span class="string">&quot;province&quot;</span>])
+
+selected_provinces = [<span class="string">&quot;陕西&quot;</span>, <span class="string">&quot;山西&quot;</span>, <span class="string">&quot;内蒙古&quot;</span>, <span class="string">&quot;浙江&quot;</span>, <span class="string">&quot;江西&quot;</span>, <span class="string">&quot;四川&quot;</span>, <span class="string">&quot;贵州&quot;</span>, <span class="string">&quot;甘肃&quot;</span>]
+selected = latest[latest[<span class="string">&quot;province&quot;</span>].<span class="fn">isin</span>(selected_provinces)].<span class="fn">copy</span>()
+national_dimensions = latest[[<span class="string">&quot;A&quot;</span>, <span class="string">&quot;C&quot;</span>, <span class="string">&quot;N&quot;</span>, <span class="string">&quot;E&quot;</span>, <span class="string">&quot;SGI&quot;</span>]].<span class="fn">mean</span>().<span class="fn">to_dict</span>()
+
+sgi_two_year = <span class="fn">build_sgi_panel</span>(policy, provinces, years, window=<span class="num">2</span>)
+sensitivity = sgi.<span class="fn">merge</span>(
+    sgi_two_year[[<span class="string">&quot;province&quot;</span>, <span class="string">&quot;year&quot;</span>, <span class="string">&quot;SGI&quot;</span>]].<span class="fn">rename</span>(columns={<span class="string">&quot;SGI&quot;</span>: <span class="string">&quot;SGI_2year&quot;</span>}),
+    on=[<span class="string">&quot;province&quot;</span>, <span class="string">&quot;year&quot;</span>],
+)
+
+<span class="kw">def</span> <span class="fn">corr</span>(left, right):
+    <span class="kw">return</span> <span class="fn">float</span>(np.<span class="fn">corrcoef</span>(left, right)[<span class="num">0</span>, <span class="num">1</span>])
+
+
+audio_durations = {
+    <span class="string">&quot;20260515绿色融资落地访谈.m4a&quot;</span>: <span class="num">235.18</span>,
+    <span class="string">&quot;2026年05月18日 16点07分.m4a&quot;</span>: <span class="num">171.54</span>,
+    <span class="string">&quot;绿色融资落地访谈.m4a&quot;</span>: <span class="num">203.52</span>,
+}
+
+quality = {
+    <span class="string">&quot;policy_rows_available&quot;</span>: <span class="fn">int</span>(<span class="fn">len</span>(policy)),
+    <span class="string">&quot;policy_rows_claimed_in_report&quot;</span>: <span class="num">128</span>,
+    <span class="string">&quot;policy_rows_missing_from_scoring_file&quot;</span>: <span class="num">128</span> - <span class="fn">int</span>(<span class="fn">len</span>(policy)),
+    <span class="string">&quot;policy_years&quot;</span>: [<span class="fn">int</span>(policy[<span class="string">&quot;year&quot;</span>].<span class="fn">min</span>()), <span class="fn">int</span>(policy[<span class="string">&quot;year&quot;</span>].<span class="fn">max</span>())],
+    <span class="string">&quot;policy_regions_including_national&quot;</span>: <span class="fn">int</span>(policy[<span class="string">&quot;region&quot;</span>].<span class="fn">nunique</span>()),
+    <span class="string">&quot;shaanxi_local_policy_rows&quot;</span>: <span class="fn">int</span>((policy[<span class="string">&quot;region&quot;</span>] == <span class="string">&quot;陕西&quot;</span>).<span class="fn">sum</span>()),
+    <span class="string">&quot;panel_rows&quot;</span>: <span class="fn">int</span>(<span class="fn">len</span>(panel)),
+    <span class="string">&quot;panel_provinces&quot;</span>: <span class="fn">int</span>(panel[<span class="string">&quot;province&quot;</span>].<span class="fn">nunique</span>()),
+    <span class="string">&quot;panel_years&quot;</span>: [<span class="fn">int</span>(panel[<span class="string">&quot;year&quot;</span>].<span class="fn">min</span>()), <span class="fn">int</span>(panel[<span class="string">&quot;year&quot;</span>].<span class="fn">max</span>())],
+    <span class="string">&quot;panel_contains_hainan&quot;</span>: <span class="fn">bool</span>((panel[<span class="string">&quot;province&quot;</span>] == <span class="string">&quot;海南&quot;</span>).<span class="fn">any</span>()),
+    <span class="string">&quot;panel_contains_tibet&quot;</span>: <span class="fn">bool</span>((panel[<span class="string">&quot;province&quot;</span>] == <span class="string">&quot;西藏&quot;</span>).<span class="fn">any</span>()),
+    <span class="string">&quot;financial_development_nonmissing_rows&quot;</span>: <span class="fn">int</span>(panel[<span class="string">&quot;financial_development&quot;</span>].<span class="fn">notna</span>().<span class="fn">sum</span>()),
+    <span class="string">&quot;coal_series_unit_break&quot;</span>: <span class="string">&quot;2022至2023年多省数值数量级突变，不用于正式结果。&quot;</span>,
+    <span class="string">&quot;three_audio_files_seconds&quot;</span>: <span class="fn">float</span>(<span class="fn">sum</span>(audio_durations.<span class="fn">values</span>())),
+}
+
+survey = {
+    <span class="string">&quot;effective_questionnaires&quot;</span>: <span class="num">176</span>,
+    <span class="string">&quot;interview_visits_reported&quot;</span>: <span class="num">38</span>,
+    <span class="string">&quot;enterprise_size_counts&quot;</span>: {<span class="string">&quot;大型&quot;</span>: <span class="num">70</span>, <span class="string">&quot;中型&quot;</span>: <span class="num">53</span>, <span class="string">&quot;小型&quot;</span>: <span class="num">35</span>, <span class="string">&quot;微型&quot;</span>: <span class="num">18</span>},
+    <span class="string">&quot;sector_percent&quot;</span>: {<span class="string">&quot;风光储&quot;</span>: <span class="num">69.9</span>, <span class="string">&quot;煤炭清洁化&quot;</span>: <span class="num">17.0</span>, <span class="string">&quot;氢能&quot;</span>: <span class="num">10.2</span>, <span class="string">&quot;其他&quot;</span>: <span class="num">2.9</span>},
+    <span class="string">&quot;project_bottleneck_percent&quot;</span>: {<span class="string">&quot;电网配套&quot;</span>: <span class="num">46.6</span>, <span class="string">&quot;两者都有&quot;</span>: <span class="num">30.7</span>, <span class="string">&quot;融资节奏&quot;</span>: <span class="num">17.6</span>, <span class="string">&quot;都不卡壳&quot;</span>: <span class="num">5.1</span>},
+    <span class="string">&quot;financing_tool_usage_percent&quot;</span>: {
+        <span class="string">&quot;绿色贷款&quot;</span>: <span class="num">49.4</span>,
+        <span class="string">&quot;投贷联动或政府引导基金&quot;</span>: <span class="num">30.1</span>,
+        <span class="string">&quot;绿色债券&quot;</span>: <span class="num">15.9</span>,
+        <span class="string">&quot;碳排放权质押&quot;</span>: <span class="num">9.1</span>,
+        <span class="string">&quot;专利质押&quot;</span>: <span class="num">6.3</span>,
+        <span class="string">&quot;均无&quot;</span>: <span class="num">23.3</span>,
+    },
+    <span class="string">&quot;loan_timing_months&quot;</span>: {<span class="string">&quot;融资节奏样本均值&quot;</span>: <span class="num">7.2</span>, <span class="string">&quot;小型企业&quot;</span>: <span class="num">9.5</span>, <span class="string">&quot;大型企业&quot;</span>: <span class="num">5.8</span>},
+    <span class="string">&quot;source_note&quot;</span>: <span class="string">&quot;以上为研究报告汇总值，未提供176份逐行问卷，不能重新计算显著性。&quot;</span>,
+}
+
+summary = {
+    <span class="string">&quot;model_name&quot;</span>: <span class="string">&quot;绿色金融政策语义图谱协同传导模型 SGT&quot;</span>,
+    <span class="string">&quot;calculation_status&quot;</span>: <span class="string">&quot;SGT 1.0试算。使用111项可复核编码记录和政策标题，不等同于128项完整政策全文语义模型。&quot;</span>,
+    <span class="string">&quot;quality&quot;</span>: quality,
+    <span class="string">&quot;survey&quot;</span>: survey,
+    <span class="string">&quot;audio_durations&quot;</span>: audio_durations,
+    <span class="string">&quot;national_trend&quot;</span>: trend.<span class="fn">round</span>(<span class="num">6</span>).<span class="fn">to_dict</span>(<span class="string">&quot;records&quot;</span>),
+    <span class="string">&quot;national_dimensions_2023&quot;</span>: {key: <span class="fn">float</span>(value) <span class="kw">for</span> key, value <span class="kw">in</span> national_dimensions.<span class="fn">items</span>()},
+    <span class="string">&quot;selected_provinces_2023&quot;</span>: selected[
+        [<span class="string">&quot;province&quot;</span>, <span class="string">&quot;rank&quot;</span>, <span class="string">&quot;A&quot;</span>, <span class="string">&quot;C&quot;</span>, <span class="string">&quot;N&quot;</span>, <span class="string">&quot;E&quot;</span>, <span class="string">&quot;SGI&quot;</span>, <span class="string">&quot;local_policy_count&quot;</span>, <span class="string">&quot;active_policy_count&quot;</span>]
+    ].<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_dict</span>(<span class="string">&quot;records&quot;</span>),
+    <span class="string">&quot;top_2023&quot;</span>: latest.<span class="fn">head</span>(<span class="num">8</span>)[[<span class="string">&quot;province&quot;</span>, <span class="string">&quot;rank&quot;</span>, <span class="string">&quot;SGI&quot;</span>, <span class="string">&quot;local_policy_count&quot;</span>]].<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_dict</span>(<span class="string">&quot;records&quot;</span>),
+    <span class="string">&quot;bottom_2023&quot;</span>: latest.<span class="fn">tail</span>(<span class="num">8</span>)[[<span class="string">&quot;province&quot;</span>, <span class="string">&quot;rank&quot;</span>, <span class="string">&quot;SGI&quot;</span>, <span class="string">&quot;local_policy_count&quot;</span>]].<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_dict</span>(<span class="string">&quot;records&quot;</span>),
+    <span class="string">&quot;regressions&quot;</span>: regressions,
+    <span class="string">&quot;sensitivity&quot;</span>: {
+        <span class="string">&quot;corr_geometric_arithmetic&quot;</span>: <span class="fn">corr</span>(sgi[<span class="string">&quot;SGI&quot;</span>], sgi[<span class="string">&quot;SGI_arithmetic&quot;</span>]),
+        <span class="string">&quot;corr_3year_2year&quot;</span>: <span class="fn">corr</span>(sensitivity[<span class="string">&quot;SGI&quot;</span>], sensitivity[<span class="string">&quot;SGI_2year&quot;</span>]),
+    },
+}
+
+(OUT_DIR / <span class="string">&quot;sgt_summary.json&quot;</span>).<span class="fn">write_text</span>(json.<span class="fn">dumps</span>(summary, ensure_ascii=<span class="kw">False</span>, indent=<span class="num">2</span>), encoding=<span class="string">&quot;utf-8&quot;</span>)
+policy.<span class="fn">drop</span>(columns=[<span class="string">&quot;target_vector&quot;</span>, <span class="string">&quot;measure_vector&quot;</span>, <span class="string">&quot;agencies&quot;</span>, <span class="string">&quot;tfidf_row&quot;</span>]).<span class="fn">to_csv</span>(
+    OUT_DIR / <span class="string">&quot;policy_clean.csv&quot;</span>, index=<span class="kw">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>
+)
+sgi.<span class="fn">to_csv</span>(OUT_DIR / <span class="string">&quot;sgi_province_year.csv&quot;</span>, index=<span class="kw">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+merged.<span class="fn">to_csv</span>(OUT_DIR / <span class="string">&quot;panel_with_sgi.csv&quot;</span>, index=<span class="kw">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+trend.<span class="fn">to_csv</span>(OUT_DIR / <span class="string">&quot;national_trend.csv&quot;</span>, index=<span class="kw">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+latest.<span class="fn">to_csv</span>(OUT_DIR / <span class="string">&quot;sgi_2023_ranking.csv&quot;</span>, index=<span class="kw">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+
+<span class="fn">print</span>(json.<span class="fn">dumps</span>(summary, ensure_ascii=<span class="kw">True</span>, indent=<span class="num">2</span>))
+</code></pre></div></details><details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">main.py</span><span class="fmeta">校园网流量日志清洗与报告（DataCleaner） · 320 行</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="string">&quot;&quot;&quot;校园网基站流量日志分析：生成、清洗、统计、绘图、词云并导出报告。
+
+v2（加分项版）在 v1 基础上新增：
+    1. 数据增加一列文本字段 user_feedback（用户反馈），用于 jieba + wordcloud 生成词云；
+    2. analyze() 里增加 feedback_wordcloud()，输出 output/feedback_wordcloud.png；
+    3. 报告文本增加“反馈热点”一段，把文本分析和数值分析对上。
+图形界面见同目录的 ui.py。
+&quot;&quot;&quot;</span>
+
+<span class="kw">from</span> __future__ <span class="kw">import</span> annotations
+
+<span class="kw">import</span> argparse
+<span class="kw">import</span> re
+<span class="kw">from</span> pathlib <span class="kw">import</span> Path
+
+<span class="kw">import</span> jieba
+<span class="kw">import</span> jieba.analyse
+<span class="kw">import</span> matplotlib
+
+matplotlib.<span class="fn">use</span>(<span class="string">&quot;Agg&quot;</span>)
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> wordcloud <span class="kw">import</span> WordCloud
+
+
+ROOT = <span class="fn">Path</span>(__file__).<span class="fn">resolve</span>().parent
+RAW_CSV = ROOT / <span class="string">&quot;data&quot;</span> / <span class="string">&quot;campus_network_raw.csv&quot;</span>
+OUT = ROOT / <span class="string">&quot;output&quot;</span>
+DORMS = (<span class="string">&quot;一号宿舍楼&quot;</span>, <span class="string">&quot;二号宿舍楼&quot;</span>, <span class="string">&quot;三号宿舍楼&quot;</span>, <span class="string">&quot;四号宿舍楼&quot;</span>)
+FONT_PATH = r<span class="string">&quot;C:\Windows\Fonts\msyh.ttc&quot;</span>
+
+<span class="comment"># 反馈语料库：(文本, 基础权重, 楼栋倾向)</span>
+<span class="comment"># 楼栋倾向 tilt ∈ [-1, 1]：正数表示“越靠后的楼栋越容易出现”（抱怨类），</span>
+<span class="comment"># 负数表示“越靠前的楼栋越容易出现”（满意类）。这样归一化后不会被同一个系数抵消，</span>
+<span class="comment"># 才能真正做出“不同楼栋反馈内容分布不同”的效果。</span>
+FEEDBACK_POOL = [
+    (<span class="string">&quot;晚上打游戏延迟很高，团战卡住&quot;</span>, <span class="num">3.0</span>, <span class="num">1.0</span>),
+    (<span class="string">&quot;高峰期看视频一直转圈，加载很慢&quot;</span>, <span class="num">3.0</span>, <span class="num">1.0</span>),
+    (<span class="string">&quot;晚自习回来网速还可以&quot;</span>, <span class="num">1.0</span>, -<span class="num">1.0</span>),
+    (<span class="string">&quot;宿舍楼下信号弱，进楼就掉线&quot;</span>, <span class="num">1.6</span>, <span class="num">0.5</span>),
+    (<span class="string">&quot;下载课件很慢，几百兆要等很久&quot;</span>, <span class="num">2.0</span>, <span class="num">0.9</span>),
+    (<span class="string">&quot;看直播频繁缓冲，画质自动降到 480P&quot;</span>, <span class="num">2.4</span>, <span class="num">1.0</span>),
+    (<span class="string">&quot;白天网速正常，晚上明显变慢&quot;</span>, <span class="num">2.6</span>, <span class="num">0.8</span>),
+    (<span class="string">&quot;视频会议经常卡顿，声音断断续续&quot;</span>, <span class="num">1.8</span>, <span class="num">0.4</span>),
+    (<span class="string">&quot;抢课时间页面打不开，刷新很久&quot;</span>, <span class="num">1.4</span>, <span class="num">0.2</span>),
+    (<span class="string">&quot;连上 WiFi 但没有网络，要重新连接&quot;</span>, <span class="num">1.2</span>, <span class="num">0.3</span>),
+    (<span class="string">&quot;升级套餐后网速提升明显&quot;</span>, <span class="num">0.6</span>, -<span class="num">1.0</span>),
+    (<span class="string">&quot;凌晨下载东西很快，速度能跑满&quot;</span>, <span class="num">0.8</span>, -<span class="num">1.0</span>),
+    (<span class="string">&quot;宿舍四个人同时开视频就卡&quot;</span>, <span class="num">2.2</span>, <span class="num">0.9</span>),
+    (<span class="string">&quot;信号满格但网速很慢，怀疑是基站拥塞&quot;</span>, <span class="num">2.2</span>, <span class="num">1.0</span>),
+]
+
+
+<span class="kw">def</span> <span class="fn">_feedback_for</span>(hour: int, dorm_index: int, rng: np.random.Generator) -&gt; str:
+    <span class="string">&quot;&quot;&quot;按小时和楼栋抽样一条反馈：晚间更容易有反馈，靠后的楼栋更容易出抱怨类文本。&quot;&quot;&quot;</span>
+    evening = <span class="num">19</span> &lt;= hour &lt;= <span class="num">23</span>
+    position = dorm_index / (<span class="fn">len</span>(DORMS) - <span class="num">1</span>)          <span class="comment"># 0（一号楼）~ 1（四号楼），去掉量纲</span>
+    <span class="comment"># 越靠后的楼（网速越低）反馈越密集：基础概率 12%，四号楼最高约 19%</span>
+    <span class="kw">if</span> rng.<span class="fn">random</span>() &gt; (<span class="num">0.30</span> <span class="kw">if</span> evening <span class="kw">else</span> <span class="num">0.12</span>) * (<span class="num">1</span> + <span class="num">0.55</span> * position):
+        <span class="kw">return</span> <span class="string">&quot;&quot;</span>
+    weights = []
+    <span class="kw">for</span> _, base, tilt <span class="kw">in</span> FEEDBACK_POOL:
+        <span class="comment"># 晚间只放大“抱怨类”（tilt &gt; 0）的权重：统一乘同一个晚间系数会被归一化抵消，</span>
+        <span class="comment"># 那样注释说的“晚间更容易出抱怨”就落不到实处</span>
+        evening_boost = <span class="num">1.0</span> + <span class="num">0.35</span> * evening * <span class="fn">max</span>(tilt, <span class="num">0.0</span>)
+        weight = base * evening_boost * (<span class="num">1.0</span> + tilt * position)
+        weights.<span class="fn">append</span>(<span class="fn">max</span>(weight, <span class="num">0.01</span>))
+    weights = np.<span class="fn">array</span>(weights)
+    weights /= weights.<span class="fn">sum</span>()
+    <span class="kw">return</span> FEEDBACK_POOL[rng.<span class="fn">choice</span>(<span class="fn">len</span>(FEEDBACK_POOL), p=weights)][<span class="num">0</span>]
+
+
+<span class="kw">def</span> <span class="fn">generate_data</span>(path: Path = RAW_CSV) -&gt; pd.DataFrame:
+    <span class="string">&quot;&quot;&quot;生成一周逐小时、逐宿舍楼的可复现模拟数据。&quot;&quot;&quot;</span>
+    rng = np.random.<span class="fn">default_rng</span>(<span class="num">20261105</span>)
+    <span class="comment"># 反馈文本用独立随机源，避免影响原有数值列的随机序列（保证网速/流量与 v1 一致）</span>
+    fbrng = np.random.<span class="fn">default_rng</span>(<span class="num">20261106</span>)
+    records = []
+    station_ids = (<span class="string">&quot;BS-A01&quot;</span>, <span class="string">&quot;BS-A02&quot;</span>, <span class="string">&quot;BS-B01&quot;</span>, <span class="string">&quot;BS-B02&quot;</span>)
+    hours = pd.<span class="fn">date_range</span>(<span class="string">&quot;2026-10-01&quot;</span>, periods=<span class="num">7</span> * <span class="num">24</span>, freq=<span class="string">&quot;h&quot;</span>)
+    <span class="kw">for</span> dt <span class="kw">in</span> hours:
+        h = dt.hour
+        evening = <span class="num">19</span> &lt;= h &lt;= <span class="num">23</span>
+        daytime = <span class="num">9</span> &lt;= h &lt;= <span class="num">18</span>
+        load = <span class="num">1.75</span> <span class="kw">if</span> evening <span class="kw">else</span> (<span class="num">1.18</span> <span class="kw">if</span> daytime <span class="kw">else</span> <span class="num">0.52</span>)
+        <span class="kw">for</span> index, (dorm, station) <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="fn">zip</span>(DORMS, station_ids)):
+            users = <span class="fn">max</span>(<span class="num">12</span>, <span class="fn">round</span>((<span class="num">78</span> + <span class="num">11</span> * index) * load + rng.<span class="fn">normal</span>(<span class="num">0</span>, <span class="num">8</span>)))
+            speed = <span class="fn">max</span>(<span class="num">10</span>, <span class="num">112</span> - users * <span class="num">0.37</span> - index * <span class="num">3</span> + rng.<span class="fn">normal</span>(<span class="num">0</span>, <span class="num">7</span>))
+            traffic = <span class="fn">max</span>(<span class="num">1</span>, users * (<span class="num">0.11</span> <span class="kw">if</span> evening <span class="kw">else</span> <span class="num">0.075</span>) + rng.<span class="fn">normal</span>(<span class="num">0</span>, <span class="num">1.3</span>))
+            records.<span class="fn">append</span>(
+                {
+                    <span class="string">&quot;timestamp&quot;</span>: dt.<span class="fn">strftime</span>(<span class="string">&quot;%Y-%m-%d %H:%M:%S&quot;</span>),
+                    <span class="string">&quot;dorm&quot;</span>: dorm,
+                    <span class="string">&quot;base_station&quot;</span>: station,
+                    <span class="string">&quot;download_speed_mbps&quot;</span>: f<span class="string">&quot;{speed:.1f}Mbps&quot;</span>,
+                    <span class="string">&quot;traffic_gb&quot;</span>: f<span class="string">&quot;{traffic:.2f}GB&quot;</span>,
+                    <span class="string">&quot;active_users&quot;</span>: users,
+                    <span class="string">&quot;user_feedback&quot;</span>: <span class="fn">_feedback_for</span>(h, index, fbrng),
+                }
+            )
+    frame = pd.<span class="fn">DataFrame</span>(records)
+    <span class="comment"># 有意加入脏字符、缺失值和两条完全重复记录，供清洗模块处理。</span>
+    frame.loc[<span class="num">5</span>, <span class="string">&quot;download_speed_mbps&quot;</span>] = <span class="string">&quot;约 &quot;</span> + frame.loc[<span class="num">5</span>, <span class="string">&quot;download_speed_mbps&quot;</span>]
+    frame.loc[<span class="num">20</span>, <span class="string">&quot;traffic_gb&quot;</span>] = frame.loc[<span class="num">20</span>, <span class="string">&quot;traffic_gb&quot;</span>].<span class="fn">replace</span>(<span class="string">&quot;GB&quot;</span>, <span class="string">&quot; GB&quot;</span>)
+    frame.loc[[<span class="num">13</span>, <span class="num">98</span>, <span class="num">237</span>, <span class="num">501</span>], <span class="string">&quot;download_speed_mbps&quot;</span>] = <span class="kw">None</span>
+    frame.loc[[<span class="num">44</span>, <span class="num">358</span>], <span class="string">&quot;traffic_gb&quot;</span>] = <span class="kw">None</span>
+    frame = pd.<span class="fn">concat</span>([frame, frame.iloc[[<span class="num">9</span>, <span class="num">401</span>]]], ignore_index=<span class="kw">True</span>)
+    path.parent.<span class="fn">mkdir</span>(parents=<span class="kw">True</span>, exist_ok=<span class="kw">True</span>)
+    frame.<span class="fn">to_csv</span>(path, index=<span class="kw">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+    <span class="kw">return</span> frame
+
+
+<span class="kw">class</span> DataCleaner:
+    <span class="string">&quot;&quot;&quot;将网速和流量的带单位字符串清洗为数值，处理空值与重复记录。&quot;&quot;&quot;</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, dataframe: pd.DataFrame):
+        self.dataframe = dataframe.<span class="fn">copy</span>()
+        self.audit: dict[str, int] = {}
+
+    @staticmethod
+    <span class="kw">def</span> <span class="fn">_number</span>(value: object, unit: str) -&gt; float:
+        <span class="kw">if</span> pd.<span class="fn">isna</span>(value):
+            <span class="kw">return</span> np.nan
+        <span class="comment"># 只接受数值、可选的“约”和指定单位；其他杂乱文本按缺失值处理。</span>
+        pattern = (
+            rf<span class="string">&quot;\s*(?:约\s*)?(\d+(?:\.\d+)?)&quot;</span>
+            rf<span class="string">&quot;\s*(?:{re.escape(unit)})?\s*&quot;</span>
+        )
+        match = re.<span class="fn">fullmatch</span>(pattern, <span class="fn">str</span>(value), flags=re.IGNORECASE)
+        <span class="kw">return</span> <span class="fn">float</span>(match.<span class="fn">group</span>(<span class="num">1</span>)) <span class="kw">if</span> match <span class="kw">else</span> np.nan
+
+    <span class="kw">def</span> <span class="fn">clean</span>(self) -&gt; pd.DataFrame:
+        required = {
+            <span class="string">&quot;timestamp&quot;</span>, <span class="string">&quot;dorm&quot;</span>, <span class="string">&quot;base_station&quot;</span>,
+            <span class="string">&quot;download_speed_mbps&quot;</span>, <span class="string">&quot;traffic_gb&quot;</span>, <span class="string">&quot;active_users&quot;</span>,
+        }
+        missing_columns = required - <span class="fn">set</span>(self.dataframe.columns)
+        <span class="kw">if</span> missing_columns:
+            <span class="kw">raise</span> <span class="fn">ValueError</span>(f<span class="string">&quot;CSV 缺少字段：{&#x27;, &#x27;.join(sorted(missing_columns))}&quot;</span>)
+        df = self.dataframe.<span class="fn">copy</span>()
+        self.audit[<span class="string">&quot;raw_rows&quot;</span>] = <span class="fn">len</span>(df)
+        self.audit[<span class="string">&quot;duplicate_rows&quot;</span>] = <span class="fn">int</span>(df.<span class="fn">duplicated</span>().<span class="fn">sum</span>())
+        df = df.<span class="fn">drop_duplicates</span>().<span class="fn">copy</span>()
+        df[<span class="string">&quot;timestamp&quot;</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="string">&quot;timestamp&quot;</span>], errors=<span class="string">&quot;coerce&quot;</span>)
+        columns = ((<span class="string">&quot;download_speed_mbps&quot;</span>, <span class="string">&quot;Mbps&quot;</span>), (<span class="string">&quot;traffic_gb&quot;</span>, <span class="string">&quot;GB&quot;</span>))
+        <span class="kw">for</span> column, unit <span class="kw">in</span> columns:
+            df[column] = df[column].<span class="fn">map</span>(<span class="kw">lambda</span> value: self.<span class="fn">_number</span>(value, unit))
+        df[<span class="string">&quot;active_users&quot;</span>] = pd.<span class="fn">to_numeric</span>(df[<span class="string">&quot;active_users&quot;</span>], errors=<span class="string">&quot;coerce&quot;</span>)
+        df.loc[df[<span class="string">&quot;active_users&quot;</span>] &lt; <span class="num">0</span>, <span class="string">&quot;active_users&quot;</span>] = np.nan
+        df = df.<span class="fn">dropna</span>(subset=[<span class="string">&quot;timestamp&quot;</span>, <span class="string">&quot;dorm&quot;</span>, <span class="string">&quot;base_station&quot;</span>])
+        <span class="kw">if</span> df.empty:
+            <span class="kw">raise</span> <span class="fn">ValueError</span>(<span class="string">&quot;CSV 无有效时间与楼宇记录，无法分析&quot;</span>)
+        numeric = (<span class="string">&quot;download_speed_mbps&quot;</span>, <span class="string">&quot;traffic_gb&quot;</span>, <span class="string">&quot;active_users&quot;</span>)
+        self.audit[<span class="string">&quot;missing_numeric_cells&quot;</span>] = <span class="fn">int</span>(df[<span class="fn">list</span>(numeric)].<span class="fn">isna</span>().<span class="fn">sum</span>().<span class="fn">sum</span>())
+        <span class="kw">for</span> column <span class="kw">in</span> numeric:
+            <span class="comment"># 同楼中位数保留楼宇之间的网速差异；若整楼缺失，再用全体中位数兜底。</span>
+            by_dorm = df.<span class="fn">groupby</span>(<span class="string">&quot;dorm&quot;</span>)[column].<span class="fn">transform</span>(<span class="string">&quot;median&quot;</span>)
+            df[column] = df[column].<span class="fn">fillna</span>(by_dorm)
+            df[column] = df[column].<span class="fn">fillna</span>(df[column].<span class="fn">median</span>())
+        <span class="kw">if</span> df[<span class="fn">list</span>(numeric)].<span class="fn">isna</span>().<span class="fn">any</span>().<span class="fn">any</span>():
+            <span class="kw">raise</span> <span class="fn">ValueError</span>(<span class="string">&quot;数值列全部缺失，无法完成插补&quot;</span>)
+        <span class="comment"># 文本列：去首尾空白，空字符串转成缺失值，便于统计“有多少条反馈”</span>
+        <span class="kw">if</span> <span class="string">&quot;user_feedback&quot;</span> <span class="kw">in</span> df.columns:
+            df[<span class="string">&quot;user_feedback&quot;</span>] = (
+                df[<span class="string">&quot;user_feedback&quot;</span>].<span class="fn">astype</span>(<span class="string">&quot;string&quot;</span>).str.<span class="fn">strip</span>()
+            )
+            df.loc[df[<span class="string">&quot;user_feedback&quot;</span>] == <span class="string">&quot;&quot;</span>, <span class="string">&quot;user_feedback&quot;</span>] = pd.NA
+            self.audit[<span class="string">&quot;feedback_rows&quot;</span>] = <span class="fn">int</span>(df[<span class="string">&quot;user_feedback&quot;</span>].<span class="fn">notna</span>().<span class="fn">sum</span>())
+        <span class="kw">else</span>:
+            df[<span class="string">&quot;user_feedback&quot;</span>] = pd.NA
+            self.audit[<span class="string">&quot;feedback_rows&quot;</span>] = <span class="num">0</span>
+        self.audit[<span class="string">&quot;clean_rows&quot;</span>] = <span class="fn">len</span>(df)
+        <span class="kw">return</span> df.<span class="fn">sort_values</span>([<span class="string">&quot;timestamp&quot;</span>, <span class="string">&quot;dorm&quot;</span>]).<span class="fn">reset_index</span>(drop=<span class="kw">True</span>)
+
+
+<span class="kw">def</span> <span class="fn">configure_chinese_font</span>() -&gt; <span class="kw">None</span>:
+    plt.rcParams[<span class="string">&quot;font.sans-serif&quot;</span>] = [<span class="string">&quot;Microsoft YaHei&quot;</span>, <span class="string">&quot;SimHei&quot;</span>, <span class="string">&quot;Noto Sans CJK SC&quot;</span>, <span class="string">&quot;DejaVu Sans&quot;</span>]
+    plt.rcParams[<span class="string">&quot;axes.unicode_minus&quot;</span>] = <span class="kw">False</span>
+
+
+<span class="kw">def</span> <span class="fn">feedback_wordcloud</span>(
+    df: pd.DataFrame, out: Path
+) -&gt; tuple[Path | <span class="kw">None</span>, list[tuple[str, int]]]:
+    <span class="string">&quot;&quot;&quot;对用户反馈做 jieba 分词 + 词频统计，生成词云并存图；返回 (图片路径, Top10 词)。&quot;&quot;&quot;</span>
+    path = out / <span class="string">&quot;feedback_wordcloud.png&quot;</span>
+    texts = [t <span class="kw">for</span> t <span class="kw">in</span> df[<span class="string">&quot;user_feedback&quot;</span>].<span class="fn">dropna</span>().<span class="fn">tolist</span>() <span class="kw">if</span> <span class="fn">str</span>(t).<span class="fn">strip</span>()]
+    <span class="kw">if</span> <span class="kw">not</span> texts:
+        <span class="comment"># 本次没有反馈文本时，把上一次生成的词云删掉，</span>
+        <span class="comment"># 否则界面/报告会继续显示上一份数据的旧图（数据与图不一致）</span>
+        <span class="kw">if</span> path.<span class="fn">exists</span>():
+            path.<span class="fn">unlink</span>()
+        <span class="kw">return</span> <span class="kw">None</span>, []
+
+    corpus = <span class="string">&quot; &quot;</span>.<span class="fn">join</span>(texts)
+    <span class="comment"># 用 extract_tags 取带权重的关键词（过滤单字，避免“降”“的”这种噪声），</span>
+    <span class="comment"># 再拼成 wordcloud 需要的“词:权重”字典</span>
+    tags = [(w, s) <span class="kw">for</span> w, s <span class="kw">in</span> jieba.analyse.<span class="fn">extract_tags</span>(corpus, topK=<span class="num">80</span>, withWeight=<span class="kw">True</span>) <span class="kw">if</span> <span class="fn">len</span>(w) &gt;= <span class="num">2</span>]
+    <span class="kw">if</span> <span class="kw">not</span> tags:
+        <span class="comment"># 有反馈但过滤后没有关键词（比如全是“的”），同样要清掉上一轮的词云</span>
+        path.<span class="fn">unlink</span>(missing_ok=<span class="kw">True</span>)
+        <span class="kw">return</span> <span class="kw">None</span>, []
+    freq = {word: <span class="fn">float</span>(weight) <span class="kw">for</span> word, weight <span class="kw">in</span> tags}
+
+    wc = <span class="fn">WordCloud</span>(
+        font_path=FONT_PATH,
+        width=<span class="num">1200</span>,
+        height=<span class="num">640</span>,
+        background_color=<span class="string">&quot;white&quot;</span>,
+        colormap=<span class="string">&quot;viridis&quot;</span>,
+        prefer_horizontal=<span class="num">0.95</span>,
+        max_words=<span class="num">45</span>,
+        max_font_size=<span class="num">130</span>,
+        min_font_size=<span class="num">14</span>,
+        relative_scaling=<span class="num">0.42</span>,
+        margin=<span class="num">5</span>,
+        random_state=<span class="num">20261105</span>,
+    ).<span class="fn">generate_from_frequencies</span>(freq)
+    wc.<span class="fn">to_file</span>(<span class="fn">str</span>(path))
+
+    top = [(w, <span class="fn">int</span>(<span class="fn">round</span>(v * <span class="num">100</span>))) <span class="kw">for</span> w, v <span class="kw">in</span> tags[:<span class="num">10</span>]]
+    <span class="kw">return</span> path, top
+
+
+<span class="kw">def</span> <span class="fn">analyze</span>(df: pd.DataFrame, audit: dict[str, int], out: Path = OUT) -&gt; str:
+    <span class="kw">if</span> df.empty:
+        <span class="kw">raise</span> <span class="fn">ValueError</span>(<span class="string">&quot;清洗后数据为空，无法分析&quot;</span>)
+    out.<span class="fn">mkdir</span>(parents=<span class="kw">True</span>, exist_ok=<span class="kw">True</span>)
+    <span class="fn">configure_chinese_font</span>()
+    speed_by_dorm = (
+        df.<span class="fn">groupby</span>(<span class="string">&quot;dorm&quot;</span>, sort=<span class="kw">False</span>)[<span class="string">&quot;download_speed_mbps&quot;</span>]
+        .<span class="fn">mean</span>()
+        .<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>)
+    )
+    traffic_by_hour = (
+        df.<span class="fn">assign</span>(hour=df[<span class="string">&quot;timestamp&quot;</span>].dt.hour)
+        .<span class="fn">groupby</span>(<span class="string">&quot;hour&quot;</span>)[<span class="string">&quot;traffic_gb&quot;</span>]
+        .<span class="fn">sum</span>()
+        .<span class="fn">reindex</span>(<span class="fn">range</span>(<span class="num">24</span>), fill_value=<span class="num">0</span>)
+    )
+    <span class="kw">if</span> speed_by_dorm.<span class="fn">max</span>() &lt;= <span class="num">0</span>:
+        <span class="kw">raise</span> <span class="fn">ValueError</span>(<span class="string">&quot;网速均值全为零，无法比较宿舍楼&quot;</span>)
+    <span class="kw">if</span> traffic_by_hour.<span class="fn">sum</span>() &lt;= <span class="num">0</span>:
+        <span class="kw">raise</span> <span class="fn">ValueError</span>(<span class="string">&quot;流量合计为零，无法识别高峰时段&quot;</span>)
+    speed_by_dorm.<span class="fn">rename</span>(<span class="string">&quot;mean_speed_mbps&quot;</span>).<span class="fn">to_csv</span>(out / <span class="string">&quot;speed_by_dorm.csv&quot;</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+    traffic_by_hour.<span class="fn">rename</span>(<span class="string">&quot;total_traffic_gb&quot;</span>).<span class="fn">to_csv</span>(out / <span class="string">&quot;traffic_by_hour.csv&quot;</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+    df.<span class="fn">to_csv</span>(out / <span class="string">&quot;campus_network_clean.csv&quot;</span>, index=<span class="kw">False</span>, encoding=<span class="string">&quot;utf-8-sig&quot;</span>)
+
+    fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">8</span>, <span class="num">4.6</span>), layout=<span class="string">&quot;constrained&quot;</span>)
+    bars = ax.<span class="fn">bar</span>(speed_by_dorm.index, speed_by_dorm.values, color=<span class="string">&quot;#2675A6&quot;</span>)
+    ax.<span class="fn">bar_label</span>(bars, fmt=<span class="string">&quot;%.1f&quot;</span>, padding=<span class="num">3</span>)
+    ax.<span class="fn">set</span>(title=<span class="string">&quot;各宿舍楼平均下载网速&quot;</span>, xlabel=<span class="string">&quot;宿舍楼&quot;</span>, ylabel=<span class="string">&quot;平均下载网速（Mbps）&quot;</span>)
+    ax.<span class="fn">set_ylim</span>(<span class="num">0</span>, speed_by_dorm.<span class="fn">max</span>() * <span class="num">1.22</span>)
+    ax.<span class="fn">grid</span>(axis=<span class="string">&quot;y&quot;</span>, alpha=<span class="num">0.2</span>)
+    ax.<span class="fn">set_axisbelow</span>(<span class="kw">True</span>)
+    fig.<span class="fn">savefig</span>(out / <span class="string">&quot;average_speed_by_dorm.png&quot;</span>, dpi=<span class="num">180</span>)
+    plt.<span class="fn">close</span>(fig)
+
+    fig, ax = plt.<span class="fn">subplots</span>(figsize=(<span class="num">8</span>, <span class="num">4.6</span>), layout=<span class="string">&quot;constrained&quot;</span>)
+    ax.<span class="fn">plot</span>(traffic_by_hour.index, traffic_by_hour.values, color=<span class="string">&quot;#D2673C&quot;</span>, marker=<span class="string">&quot;o&quot;</span>, linewidth=<span class="num">2</span>)
+    peak_hour = <span class="fn">int</span>(traffic_by_hour.<span class="fn">idxmax</span>())
+    ax.<span class="fn">annotate</span>(f<span class="string">&quot;峰值 {peak_hour:02d}:00&quot;</span>, (peak_hour, traffic_by_hour.<span class="fn">max</span>()), xytext=(peak_hour - <span class="num">5</span>, traffic_by_hour.<span class="fn">max</span>() * <span class="num">1.08</span>), arrowprops={<span class="string">&quot;arrowstyle&quot;</span>: <span class="string">&quot;-&gt;&quot;</span>})
+    ax.<span class="fn">set</span>(title=<span class="string">&quot;校园网各时段累计流量&quot;</span>, xlabel=<span class="string">&quot;小时（一天中的时段）&quot;</span>, ylabel=<span class="string">&quot;一周累计流量（GB）&quot;</span>, xticks=<span class="fn">range</span>(<span class="num">0</span>, <span class="num">24</span>, <span class="num">2</span>))
+    ax.<span class="fn">set_xlim</span>(<span class="num">0</span>, <span class="num">23</span>)
+    ax.<span class="fn">set_ylim</span>(<span class="num">0</span>, traffic_by_hour.<span class="fn">max</span>() * <span class="num">1.2</span>)
+    ax.<span class="fn">grid</span>(alpha=<span class="num">0.2</span>)
+    fig.<span class="fn">savefig</span>(out / <span class="string">&quot;traffic_by_hour.png&quot;</span>, dpi=<span class="num">180</span>)
+    plt.<span class="fn">close</span>(fig)
+
+    cloud_path, top_words = <span class="fn">feedback_wordcloud</span>(df, out)
+
+    slowest = speed_by_dorm.<span class="fn">idxmin</span>()
+    fastest = speed_by_dorm.<span class="fn">idxmax</span>()
+    evening_share = traffic_by_hour.loc[<span class="num">19</span>:<span class="num">23</span>].<span class="fn">sum</span>() / traffic_by_hour.<span class="fn">sum</span>() * <span class="num">100</span>
+    speed_gap = speed_by_dorm[fastest] - speed_by_dorm[slowest]
+    slow_to_fast = speed_by_dorm[slowest] / speed_by_dorm[fastest] * <span class="num">100</span>
+    report = (
+        <span class="string">&quot;校园网基站流量日志分析报告（模拟数据）\n&quot;</span>
+        f<span class="string">&quot;原始记录 {audit[&#x27;raw_rows&#x27;]} 行；删除重复记录 {audit[&#x27;duplicate_rows&#x27;]} 行；&quot;</span>
+        f<span class="string">&quot;数值缺失 {audit[&#x27;missing_numeric_cells&#x27;]} 个；清洗后 {audit[&#x27;clean_rows&#x27;]} 行；&quot;</span>
+        f<span class="string">&quot;其中 {audit.get(&#x27;feedback_rows&#x27;, 0)} 行带用户反馈文本。\n&quot;</span>
+        f<span class="string">&quot;平均网速最高：{fastest} {speed_by_dorm[fastest]:.1f} Mbps；&quot;</span>
+        f<span class="string">&quot;最低：{slowest} {speed_by_dorm[slowest]:.1f} Mbps。\n&quot;</span>
+        f<span class="string">&quot;两楼均速相差 {speed_gap:.1f} Mbps，最低楼约为最高楼的 {slow_to_fast:.1f}%。\n&quot;</span>
+        f<span class="string">&quot;一周累计流量最高时段：{peak_hour:02d}:00—{(peak_hour + 1) % 24:02d}:00，&quot;</span>
+        f<span class="string">&quot;该时段累计 {traffic_by_hour.max():.1f} GB。&quot;</span>
+        f<span class="string">&quot;19:00—24:00 占一周总流量的 {evening_share:.1f}%。\n&quot;</span>
+    )
+    <span class="kw">if</span> top_words:
+        hot = <span class="string">&quot;、&quot;</span>.<span class="fn">join</span>(word <span class="kw">for</span> word, _ <span class="kw">in</span> top_words[:<span class="num">6</span>])
+        report += (
+            f<span class="string">&quot;用户反馈关键词权重最高的词：{hot}。&quot;</span>
+            <span class="string">&quot;反馈集中在晚间高峰的视频、游戏与直播类应用，与流量峰值时段吻合，&quot;</span>
+            <span class="string">&quot;提示优先核查并发容量、回传带宽与信道利用率，&quot;</span>
+            <span class="string">&quot;现有数据尚不足以排除覆盖问题。\n&quot;</span>
+        )
+    report += (
+        f<span class="string">&quot;建议优先核查{slowest}所接入基站的晚间回传带宽、信道占用率与并发终端数，&quot;</span>
+        <span class="string">&quot;并对高峰时段做持续容量监测；需要真实测速日志才能确认具体瓶颈。&quot;</span>
+        <span class="string">&quot;本数据为教学模拟，不能据此判断真实校园网络质量。\n&quot;</span>
+    )
+    <span class="kw">with</span> <span class="fn">open</span>(out / <span class="string">&quot;report.txt&quot;</span>, <span class="string">&quot;w&quot;</span>, encoding=<span class="string">&quot;utf-8&quot;</span>) <span class="kw">as</span> handle:
+        handle.<span class="fn">write</span>(report)
+    <span class="kw">return</span> report
+
+
+<span class="kw">def</span> <span class="fn">main</span>() -&gt; <span class="kw">None</span>:
+    parser = argparse.<span class="fn">ArgumentParser</span>(description=<span class="string">&quot;校园网流量日志分析工具&quot;</span>)
+    parser.<span class="fn">add_argument</span>(<span class="string">&quot;--input&quot;</span>, type=Path, help=<span class="string">&quot;已有 CSV 路径；不填则重新生成模拟数据&quot;</span>)
+    parser.<span class="fn">add_argument</span>(<span class="string">&quot;--output&quot;</span>, type=Path, default=OUT, help=<span class="string">&quot;输出目录&quot;</span>)
+    args = parser.<span class="fn">parse_args</span>()
+    source = pd.<span class="fn">read_csv</span>(args.input <span class="kw">if</span> args.input <span class="kw">else</span> RAW_CSV) <span class="kw">if</span> args.input <span class="kw">else</span> <span class="fn">generate_data</span>()
+    cleaner = <span class="fn">DataCleaner</span>(source)
+    cleaned = cleaner.<span class="fn">clean</span>()
+    <span class="fn">print</span>(<span class="fn">analyze</span>(cleaned, cleaner.audit, args.output))
+
+
+<span class="kw">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:
+    <span class="fn">main</span>()
+</code></pre></div></details>
+  <div class="gallery"><figure class="card tall" data-title="数据清洗 · 第 1 页" data-desc="DataCleaner：正则抽取数值与单位、去重、时间解析、缺失值按组中位数补齐"><img loading="lazy" src="assets/shot_003.jpg" alt="数据清洗 · 第 1 页"><figcaption class="cap"><b>数据清洗 · 第 1 页</b><span>DataCleaner：正则抽取数值与单位、去重、时间解析、缺失值按组中位数补齐</span></figcaption></figure><figure class="card tall" data-title="数据清洗 · 第 2 页" data-desc="jieba 分词 + 词频词云；按宿舍/时段分组统计"><img loading="lazy" src="assets/shot_004.jpg" alt="数据清洗 · 第 2 页"><figcaption class="cap"><b>数据清洗 · 第 2 页</b><span>jieba 分词 + 词频词云；按宿舍/时段分组统计</span></figcaption></figure><figure class="card tall" data-title="数据清洗 · 第 3 页" data-desc="导出 CSV 并自动生成审计报告"><img loading="lazy" src="assets/shot_005.jpg" alt="数据清洗 · 第 3 页"><figcaption class="cap"><b>数据清洗 · 第 3 页</b><span>导出 CSV 并自动生成审计报告</span></figcaption></figure></div>
+</section>
+
+<section id="models">
+  <div class="sec-head"><h2>建模作品<em>数学建模 · 政策模型</em></h2><div class="count">204 张图</div></div>
+  <p class="sec-note">从华数杯 A/B/C 到国赛、中青杯、MathorCup、亚太、美赛、数维杯；图都来自参赛论文的源码输出，文件名保留了建模里的问题编号。</p>
+  <div class="foldctl"><button id="expandAll">展开全部</button><button id="collapseAll">收起全部</button></div>
+  <details class="fold" id="overview"><summary><span class="chev">▶</span><span class="fname">论文总览</span><span class="fmeta">六篇论文的整篇排版</span><span class="fcnt">6 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="中青杯 A题 · 论文总览" data-desc="整篇论文的版面缩略"><img loading="lazy" src="assets/ov_006.jpg" alt="中青杯 A题 · 论文总览"><figcaption class="cap"><b>中青杯 A题 · 论文总览</b><span>整篇论文的版面缩略</span></figcaption></figure><figure class="card" data-title="亚太 B题 · 论文总览" data-desc="整篇论文的版面缩略"><img loading="lazy" src="assets/ov_007.jpg" alt="亚太 B题 · 论文总览"><figcaption class="cap"><b>亚太 B题 · 论文总览</b><span>整篇论文的版面缩略</span></figcaption></figure><figure class="card" data-title="华数杯 · 论文总览" data-desc="整篇论文的版面缩略"><img loading="lazy" src="assets/ov_008.jpg" alt="华数杯 · 论文总览"><figcaption class="cap"><b>华数杯 · 论文总览</b><span>整篇论文的版面缩略</span></figcaption></figure><figure class="card" data-title="MathorCup B题 · 论文总览" data-desc="整篇论文的版面缩略"><img loading="lazy" src="assets/ov_009.jpg" alt="MathorCup B题 · 论文总览"><figcaption class="cap"><b>MathorCup B题 · 论文总览</b><span>整篇论文的版面缩略</span></figcaption></figure><figure class="card" data-title="美赛 B题 · 论文总览" data-desc="整篇论文的版面缩略"><img loading="lazy" src="assets/ov_010.jpg" alt="美赛 B题 · 论文总览"><figcaption class="cap"><b>美赛 B题 · 论文总览</b><span>整篇论文的版面缩略</span></figcaption></figure><figure class="card" data-title="数维杯 C题 · 论文总览" data-desc="整篇论文的版面缩略"><img loading="lazy" src="assets/ov_011.jpg" alt="数维杯 C题 · 论文总览"><figcaption class="cap"><b>数维杯 C题 · 论文总览</b><span>整篇论文的版面缩略</span></figcaption></figure></div></div></details><details class="fold" id="gf"><summary><span class="chev">▶</span><span class="fname">绿色金融 · 政策编码与 SGT 模型</span><span class="fmeta">挑战杯金融专项赛</span><span class="fcnt">17 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="省级 SGT 时空热力图" data-desc="30 省 × 9 年，颜色越深表示协同越高"><img loading="lazy" src="assets/gf_012.jpg" alt="省级 SGT 时空热力图"><figcaption class="cap"><b>省级 SGT 时空热力图</b><span>30 省 × 9 年，颜色越深表示协同越高</span></figcaption></figure><figure class="card" data-title="SGT 四维结构雷达图" data-desc="A 目标一致 / C 措施互补 / N 部门连接 / E 文本执行"><img loading="lazy" src="assets/gf_013.jpg" alt="SGT 四维结构雷达图"><figcaption class="cap"><b>SGT 四维结构雷达图</b><span>A 目标一致 / C 措施互补 / N 部门连接 / E 文本执行</span></figcaption></figure><figure class="card" data-title="2023 省级政策协同气泡图" data-desc="位置 A×N，颜色 SGT，大小地方政策数"><img loading="lazy" src="assets/gf_014.jpg" alt="2023 省级政策协同气泡图"><figcaption class="cap"><b>2023 省级政策协同气泡图</b><span>位置 A×N，颜色 SGT，大小地方政策数</span></figcaption></figure><figure class="card" data-title="绿色贷款与风光装机双轴图" data-desc="两个量纲共用一根时间轴"><img loading="lazy" src="assets/gf_015.jpg" alt="绿色贷款与风光装机双轴图"><figcaption class="cap"><b>绿色贷款与风光装机双轴图</b><span>两个量纲共用一根时间轴</span></figcaption></figure><figure class="card" data-title="企业融资工具极坐标图" data-desc="各类绿色融资工具的使用结构"><img loading="lazy" src="assets/gf_016.jpg" alt="企业融资工具极坐标图"><figcaption class="cap"><b>企业融资工具极坐标图</b><span>各类绿色融资工具的使用结构</span></figcaption></figure><figure class="card" data-title="政策编码信效度斜率图" data-desc="编码表修订前后 α 与 KMO 的变化"><img loading="lazy" src="assets/gf_017.jpg" alt="政策编码信效度斜率图"><figcaption class="cap"><b>政策编码信效度斜率图</b><span>编码表修订前后 α 与 KMO 的变化</span></figcaption></figure><figure class="card" data-title="省级特征相关性热力图" data-desc="变量之间的相关结构"><img loading="lazy" src="assets/gf_018.jpg" alt="省级特征相关性热力图"><figcaption class="cap"><b>省级特征相关性热力图</b><span>变量之间的相关结构</span></figcaption></figure><figure class="card" data-title="省级 SGT 年度分布箱线图" data-desc="年度分布与离散度"><img loading="lazy" src="assets/gf_019.jpg" alt="省级 SGT 年度分布箱线图"><figcaption class="cap"><b>省级 SGT 年度分布箱线图</b><span>年度分布与离散度</span></figcaption></figure><figure class="card" data-title="受访企业样本画像" data-desc="企业规模与行业结构"><img loading="lazy" src="assets/gf_020.jpg" alt="受访企业样本画像"><figcaption class="cap"><b>受访企业样本画像</b><span>企业规模与行业结构</span></figcaption></figure><figure class="card" data-title="绿色金融政策传导 · 关键词云" data-desc="双主体政策文本词频"><img loading="lazy" src="assets/gf_021.jpg" alt="绿色金融政策传导 · 关键词云"><figcaption class="cap"><b>绿色金融政策传导 · 关键词云</b><span>双主体政策文本词频</span></figcaption></figure><figure class="card" data-title="SGT 省份 × 年份热力图" data-desc="省份排序与年度变化"><img loading="lazy" src="assets/gf_022.jpg" alt="SGT 省份 × 年份热力图"><figcaption class="cap"><b>SGT 省份 × 年份热力图</b><span>省份排序与年度变化</span></figcaption></figure><figure class="card" data-title="SGT 四维演化热力图" data-desc="A/C/N/E 四个维度的年度演化"><img loading="lazy" src="assets/gf_023.jpg" alt="SGT 四维演化热力图"><figcaption class="cap"><b>SGT 四维演化热力图</b><span>A/C/N/E 四个维度的年度演化</span></figcaption></figure><figure class="card" data-title="2026 省级协同结构矩阵" data-desc="30 省协同结构对照"><img loading="lazy" src="assets/gf_024.jpg" alt="2026 省级协同结构矩阵"><figcaption class="cap"><b>2026 省级协同结构矩阵</b><span>30 省协同结构对照</span></figcaption></figure><figure class="card" data-title="公开指标年度变化" data-desc="绿色贷款、风光装机等公开指标"><img loading="lazy" src="assets/gf_025.jpg" alt="公开指标年度变化"><figcaption class="cap"><b>公开指标年度变化</b><span>绿色贷款、风光装机等公开指标</span></figcaption></figure><figure class="card" data-title="企业问卷结果总览" data-desc="落地卡点/融资工具/企业规模/融资节奏"><img loading="lazy" src="assets/gf_026.jpg" alt="企业问卷结果总览"><figcaption class="cap"><b>企业问卷结果总览</b><span>落地卡点/融资工具/企业规模/融资节奏</span></figcaption></figure><figure class="card" data-title="政策编码信效度对比" data-desc="两组量表的 α 与 KMO 对照"><img loading="lazy" src="assets/gf_027.jpg" alt="政策编码信效度对比"><figcaption class="cap"><b>政策编码信效度对比</b><span>两组量表的 α 与 KMO 对照</span></figcaption></figure><figure class="card" data-title="省级变量相关性图谱" data-desc="变量之间的相关网络"><img loading="lazy" src="assets/gf_028.jpg" alt="省级变量相关性图谱"><figcaption class="cap"><b>省级变量相关性图谱</b><span>变量之间的相关网络</span></figcaption></figure></div></div></details><details class="fold" id="huashu"><summary><span class="chev">▶</span><span class="fname">华数杯 2026</span><span class="fmeta">A / B / C 三题</span><span class="fcnt">68 张</span></summary><div class="foldbody"><h4 class="subtit">华数杯 A题 · 微构体中填充导电介质的仿真优化<small>2026 年“华数杯”全国大学生数学建模竞赛 · 20 张图</small></h4><div class="gallery"><figure class="card" data-title="求解流程 问题一" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_029.jpg" alt="求解流程 问题一"><figcaption class="cap"><b>求解流程 问题一</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="求解流程 问题二" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_030.jpg" alt="求解流程 问题二"><figcaption class="cap"><b>求解流程 问题二</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="求解流程 问题三" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_031.jpg" alt="求解流程 问题三"><figcaption class="cap"><b>求解流程 问题三</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="求解流程 问题四" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_032.jpg" alt="求解流程 问题四"><figcaption class="cap"><b>求解流程 问题四</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题一 · 聚类网络" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_033.jpg" alt="问题一 · 聚类网络"><figcaption class="cap"><b>问题一 · 聚类网络</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题一 · 快照对比" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_034.jpg" alt="问题一 · 快照对比"><figcaption class="cap"><b>问题一 · 快照对比</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题一 · 三维结构" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_035.jpg" alt="问题一 · 三维结构"><figcaption class="cap"><b>问题一 · 三维结构</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题二 · 聚类分布" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_036.jpg" alt="问题二 · 聚类分布"><figcaption class="cap"><b>问题二 · 聚类分布</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题二 · 收敛过程" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_037.jpg" alt="问题二 · 收敛过程"><figcaption class="cap"><b>问题二 · 收敛过程</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题二 · 概率曲线" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_038.jpg" alt="问题二 · 概率曲线"><figcaption class="cap"><b>问题二 · 概率曲线</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题三 · 二分迭代" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_039.jpg" alt="问题三 · 二分迭代"><figcaption class="cap"><b>问题三 · 二分迭代</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题三 · 渗流 S 曲线" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_040.jpg" alt="问题三 · 渗流 S 曲线"><figcaption class="cap"><b>问题三 · 渗流 S 曲线</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题四 · 成本对比" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_041.jpg" alt="问题四 · 成本对比"><figcaption class="cap"><b>问题四 · 成本对比</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题四 · 成本热力图" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_042.jpg" alt="问题四 · 成本热力图"><figcaption class="cap"><b>问题四 · 成本热力图</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="问题四 · 可行域" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_043.jpg" alt="问题四 · 可行域"><figcaption class="cap"><b>问题四 · 可行域</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="技术路线" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_044.jpg" alt="技术路线"><figcaption class="cap"><b>技术路线</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="敏感性方向" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_045.jpg" alt="敏感性方向"><figcaption class="cap"><b>敏感性方向</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="阈值敏感性" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_046.jpg" alt="阈值敏感性"><figcaption class="cap"><b>阈值敏感性</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="示意图 · 边界回绕" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_047.jpg" alt="示意图 · 边界回绕"><figcaption class="cap"><b>示意图 · 边界回绕</b><span>2026 华数杯 A题</span></figcaption></figure><figure class="card" data-title="示意图 · 几何示意" data-desc="2026 华数杯 A题"><img loading="lazy" src="assets/hsA_048.jpg" alt="示意图 · 几何示意"><figcaption class="cap"><b>示意图 · 几何示意</b><span>2026 华数杯 A题</span></figcaption></figure></div><h4 class="subtit">华数杯 B题 · VLSI 布图规划优化<small>2026 年“华数杯”全国大学生数学建模竞赛 · 24 张图</small></h4><div class="gallery"><figure class="card" data-title="求解流程 问题一" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_049.jpg" alt="求解流程 问题一"><figcaption class="cap"><b>求解流程 问题一</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="求解流程 问题二" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_050.jpg" alt="求解流程 问题二"><figcaption class="cap"><b>求解流程 问题二</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="求解流程 问题三" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_051.jpg" alt="求解流程 问题三"><figcaption class="cap"><b>求解流程 问题三</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="求解流程 问题四" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_052.jpg" alt="求解流程 问题四"><figcaption class="cap"><b>求解流程 问题四</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题一 · 收敛过程" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_053.jpg" alt="问题一 · 收敛过程"><figcaption class="cap"><b>问题一 · 收敛过程</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题一 · 布图 n=100" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_054.jpg" alt="问题一 · 布图 n=100"><figcaption class="cap"><b>问题一 · 布图 n=100</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题一 · 布图 n=200" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_055.jpg" alt="问题一 · 布图 n=200"><figcaption class="cap"><b>问题一 · 布图 n=200</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题一 · 布图 n=300" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_056.jpg" alt="问题一 · 布图 n=300"><figcaption class="cap"><b>问题一 · 布图 n=300</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题一 · 指标" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_057.jpg" alt="问题一 · 指标"><figcaption class="cap"><b>问题一 · 指标</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题二 · 收敛过程" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_058.jpg" alt="问题二 · 收敛过程"><figcaption class="cap"><b>问题二 · 收敛过程</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题二 · 布图 n=100" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_059.jpg" alt="问题二 · 布图 n=100"><figcaption class="cap"><b>问题二 · 布图 n=100</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题二 · 布图 n=200" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_060.jpg" alt="问题二 · 布图 n=200"><figcaption class="cap"><b>问题二 · 布图 n=200</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题二 · 布图 n=300" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_061.jpg" alt="问题二 · 布图 n=300"><figcaption class="cap"><b>问题二 · 布图 n=300</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题二 · HPWL 分布" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_062.jpg" alt="问题二 · HPWL 分布"><figcaption class="cap"><b>问题二 · HPWL 分布</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题三 · α 迭代" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_063.jpg" alt="问题三 · α 迭代"><figcaption class="cap"><b>问题三 · α 迭代</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题三 · 可行性" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_064.jpg" alt="问题三 · 可行性"><figcaption class="cap"><b>问题三 · 可行性</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题三 · 布图" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_065.jpg" alt="问题三 · 布图"><figcaption class="cap"><b>问题三 · 布图</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题三 · 权衡曲线" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_066.jpg" alt="问题三 · 权衡曲线"><figcaption class="cap"><b>问题三 · 权衡曲线</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题四 · 面积对比" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_067.jpg" alt="问题四 · 面积对比"><figcaption class="cap"><b>问题四 · 面积对比</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="问题四 · 布局" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_068.jpg" alt="问题四 · 布局"><figcaption class="cap"><b>问题四 · 布局</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="技术路线" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_069.jpg" alt="技术路线"><figcaption class="cap"><b>技术路线</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="示意图 · B* 树" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_070.jpg" alt="示意图 · B* 树"><figcaption class="cap"><b>示意图 · B* 树</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="示意图 · HPWL 几何" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_071.jpg" alt="示意图 · HPWL 几何"><figcaption class="cap"><b>示意图 · HPWL 几何</b><span>2026 华数杯 B题</span></figcaption></figure><figure class="card" data-title="示意图 · LT 分解" data-desc="2026 华数杯 B题"><img loading="lazy" src="assets/hsB_072.jpg" alt="示意图 · LT 分解"><figcaption class="cap"><b>示意图 · LT 分解</b><span>2026 华数杯 B题</span></figcaption></figure></div><h4 class="subtit">华数杯 C题 · 算电协同的多目标调度优化<small>2026 年“华数杯”全国大学生数学建模竞赛 · 24 张图</small></h4><div class="gallery"><figure class="card" data-title="求解流程 问题一" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_073.jpg" alt="求解流程 问题一"><figcaption class="cap"><b>求解流程 问题一</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="求解流程 问题二" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_074.jpg" alt="求解流程 问题二"><figcaption class="cap"><b>求解流程 问题二</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="求解流程 问题三" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_075.jpg" alt="求解流程 问题三"><figcaption class="cap"><b>求解流程 问题三</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="求解流程 问题四" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_076.jpg" alt="求解流程 问题四"><figcaption class="cap"><b>求解流程 问题四</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题一 · 到达趋势" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_077.jpg" alt="问题一 · 到达趋势"><figcaption class="cap"><b>问题一 · 到达趋势</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题一 · 需求分布" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_078.jpg" alt="问题一 · 需求分布"><figcaption class="cap"><b>问题一 · 需求分布</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题一 · 甘特图" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_079.jpg" alt="问题一 · 甘特图"><figcaption class="cap"><b>问题一 · 甘特图</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题一 · GPU 需求热力图" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_080.jpg" alt="问题一 · GPU 需求热力图"><figcaption class="cap"><b>问题一 · GPU 需求热力图</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题一 · 预测区间" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_081.jpg" alt="问题一 · 预测区间"><figcaption class="cap"><b>问题一 · 预测区间</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题一 · 利用率" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_082.jpg" alt="问题一 · 利用率"><figcaption class="cap"><b>问题一 · 利用率</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题二 · 迁移桑基图" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_083.jpg" alt="问题二 · 迁移桑基图"><figcaption class="cap"><b>问题二 · 迁移桑基图</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题二 · 目标雷达" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_084.jpg" alt="问题二 · 目标雷达"><figcaption class="cap"><b>问题二 · 目标雷达</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题二 · 帕累托前沿" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_085.jpg" alt="问题二 · 帕累托前沿"><figcaption class="cap"><b>问题二 · 帕累托前沿</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题二 · 区域地图" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_086.jpg" alt="问题二 · 区域地图"><figcaption class="cap"><b>问题二 · 区域地图</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题三 · 影响瀑布" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_087.jpg" alt="问题三 · 影响瀑布"><figcaption class="cap"><b>问题三 · 影响瀑布</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题三 · 负荷波动" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_088.jpg" alt="问题三 · 负荷波动"><figcaption class="cap"><b>问题三 · 负荷波动</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题三 · 净输入对比" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_089.jpg" alt="问题三 · 净输入对比"><figcaption class="cap"><b>问题三 · 净输入对比</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题三 · SOC 轨迹" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_090.jpg" alt="问题三 · SOC 轨迹"><figcaption class="cap"><b>问题三 · SOC 轨迹</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题四 · 三维帕累托" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_091.jpg" alt="问题四 · 三维帕累托"><figcaption class="cap"><b>问题四 · 三维帕累托</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题四 · 新能源消纳" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_092.jpg" alt="问题四 · 新能源消纳"><figcaption class="cap"><b>问题四 · 新能源消纳</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题四 · 情景热力图" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_093.jpg" alt="问题四 · 情景热力图"><figcaption class="cap"><b>问题四 · 情景热力图</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="问题四 · 敏感性龙卷风" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_094.jpg" alt="问题四 · 敏感性龙卷风"><figcaption class="cap"><b>问题四 · 敏感性龙卷风</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="技术路线" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_095.jpg" alt="技术路线"><figcaption class="cap"><b>技术路线</b><span>2026 华数杯 C题</span></figcaption></figure><figure class="card" data-title="示意图 · 能量平衡" data-desc="2026 华数杯 C题"><img loading="lazy" src="assets/hsC_096.jpg" alt="示意图 · 能量平衡"><figcaption class="cap"><b>示意图 · 能量平衡</b><span>2026 华数杯 C题</span></figcaption></figure></div></div></details><details class="fold" id="cumcm"><summary><span class="chev">▶</span><span class="fname">国赛 2026 A题</span><span class="fmeta">全国大学生数学建模竞赛</span><span class="fcnt">18 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="扩散系数三维" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_097.jpg" alt="扩散系数三维"><figcaption class="cap"><b>扩散系数三维</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="扩散系数曲线" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_098.jpg" alt="扩散系数曲线"><figcaption class="cap"><b>扩散系数曲线</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="物性参数" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_099.jpg" alt="物性参数"><figcaption class="cap"><b>物性参数</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题一 · 环境输入" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_100.jpg" alt="问题一 · 环境输入"><figcaption class="cap"><b>问题一 · 环境输入</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题一 · 湿度热力图" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_101.jpg" alt="问题一 · 湿度热力图"><figcaption class="cap"><b>问题一 · 湿度热力图</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题一 · 剖面" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_102.jpg" alt="问题一 · 剖面"><figcaption class="cap"><b>问题一 · 剖面</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题一 · 温度等值线" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_103.jpg" alt="问题一 · 温度等值线"><figcaption class="cap"><b>问题一 · 温度等值线</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题二 · 环境场" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_104.jpg" alt="问题二 · 环境场"><figcaption class="cap"><b>问题二 · 环境场</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题二 · 剖面" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_105.jpg" alt="问题二 · 剖面"><figcaption class="cap"><b>问题二 · 剖面</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题二 · 温度三维" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_106.jpg" alt="问题二 · 温度三维"><figcaption class="cap"><b>问题二 · 温度三维</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题三 · dry time by r" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_107.jpg" alt="问题三 · dry time by r"><figcaption class="cap"><b>问题三 · dry time by r</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题三 · 干燥曲线" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_108.jpg" alt="问题三 · 干燥曲线"><figcaption class="cap"><b>问题三 · 干燥曲线</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题三 · 湿度时空" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_109.jpg" alt="问题三 · 湿度时空"><figcaption class="cap"><b>问题三 · 湿度时空</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题三 · 山脊图" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_110.jpg" alt="问题三 · 山脊图"><figcaption class="cap"><b>问题三 · 山脊图</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="问题四 · 半径收缩" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_111.jpg" alt="问题四 · 半径收缩"><figcaption class="cap"><b>问题四 · 半径收缩</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="技术路线" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_112.jpg" alt="技术路线"><figcaption class="cap"><b>技术路线</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="示意图 · 有限体积网格" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_113.jpg" alt="示意图 · 有限体积网格"><figcaption class="cap"><b>示意图 · 有限体积网格</b><span>2026 国赛 A题</span></figcaption></figure><figure class="card" data-title="示意图 · 几何示意" data-desc="2026 国赛 A题"><img loading="lazy" src="assets/cumcm_114.jpg" alt="示意图 · 几何示意"><figcaption class="cap"><b>示意图 · 几何示意</b><span>2026 国赛 A题</span></figcaption></figure></div></div></details><details class="fold" id="cy"><summary><span class="chev">▶</span><span class="fname">中青杯 2026 A题</span><span class="fmeta">数学建模论文智能评估系统</span><span class="fcnt">20 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="多智能体协同框架" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_115.jpg" alt="多智能体协同框架"><figcaption class="cap"><b>多智能体协同框架</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="AI 生成内容检测" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_116.jpg" alt="AI 生成内容检测"><figcaption class="cap"><b>AI 生成内容检测</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="指标相关性矩阵" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_117.jpg" alt="指标相关性矩阵"><figcaption class="cap"><b>指标相关性矩阵</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="特征重要性" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_118.jpg" alt="特征重要性"><figcaption class="cap"><b>特征重要性</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="问题一求解流程" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_119.jpg" alt="问题一求解流程"><figcaption class="cap"><b>问题一求解流程</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="问题二求解流程" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_120.jpg" alt="问题二求解流程"><figcaption class="cap"><b>问题二求解流程</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="问题三求解流程" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_121.jpg" alt="问题三求解流程"><figcaption class="cap"><b>问题三求解流程</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="评分结果" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_122.jpg" alt="评分结果"><figcaption class="cap"><b>评分结果</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="指标体系层级" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_123.jpg" alt="指标体系层级"><figcaption class="cap"><b>指标体系层级</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="指标权重" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_124.jpg" alt="指标权重"><figcaption class="cap"><b>指标权重</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="逻辑缺口分析" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_125.jpg" alt="逻辑缺口分析"><figcaption class="cap"><b>逻辑缺口分析</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="方法对比" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_126.jpg" alt="方法对比"><figcaption class="cap"><b>方法对比</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="优化前后对比" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_127.jpg" alt="优化前后对比"><figcaption class="cap"><b>优化前后对比</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="论文质量雷达" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_128.jpg" alt="论文质量雷达"><figcaption class="cap"><b>论文质量雷达</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="回归预测" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_129.jpg" alt="回归预测"><figcaption class="cap"><b>回归预测</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="技术路线图" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_130.jpg" alt="技术路线图"><figcaption class="cap"><b>技术路线图</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="特征散点" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_131.jpg" alt="特征散点"><figcaption class="cap"><b>特征散点</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="得分分布" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_132.jpg" alt="得分分布"><figcaption class="cap"><b>得分分布</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="灵敏度分析" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_133.jpg" alt="灵敏度分析"><figcaption class="cap"><b>灵敏度分析</b><span>2026 中青杯 A题</span></figcaption></figure><figure class="card" data-title="Bootstrap 稳定性" data-desc="2026 中青杯 A题"><img loading="lazy" src="assets/cy_134.jpg" alt="Bootstrap 稳定性"><figcaption class="cap"><b>Bootstrap 稳定性</b><span>2026 中青杯 A题</span></figcaption></figure></div></div></details><details class="fold" id="mathorcup"><summary><span class="chev">▶</span><span class="fname">MathorCup 2026 B题</span><span class="fmeta">攻防动作效率与博弈仿真</span><span class="fcnt">11 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="稳定性分析" data-desc="论文第 8 页"><img loading="lazy" src="assets/mathorcup_135.jpg" alt="稳定性分析"><figcaption class="cap"><b>稳定性分析</b><span>论文第 8 页</span></figcaption></figure><figure class="card" data-title="ZMP 轨迹（站立 / 侧踢 / 出拳）" data-desc="论文第 9 页"><img loading="lazy" src="assets/mathorcup_136.jpg" alt="ZMP 轨迹（站立 / 侧踢 / 出拳）"><figcaption class="cap"><b>ZMP 轨迹（站立 / 侧踢 / 出拳）</b><span>论文第 9 页</span></figcaption></figure><figure class="card" data-title="攻击动作相关性" data-desc="论文第 11 页"><img loading="lazy" src="assets/mathorcup_137.jpg" alt="攻击动作相关性"><figcaption class="cap"><b>攻击动作相关性</b><span>论文第 11 页</span></figcaption></figure><figure class="card" data-title="攻击动作效率雷达" data-desc="论文第 12 页"><img loading="lazy" src="assets/mathorcup_138.jpg" alt="攻击动作效率雷达"><figcaption class="cap"><b>攻击动作效率雷达</b><span>论文第 12 页</span></figcaption></figure><figure class="card" data-title="防守动作相关性" data-desc="论文第 13 页"><img loading="lazy" src="assets/mathorcup_139.jpg" alt="防守动作相关性"><figcaption class="cap"><b>防守动作相关性</b><span>论文第 13 页</span></figcaption></figure><figure class="card" data-title="防守动作效率雷达" data-desc="论文第 14 页"><img loading="lazy" src="assets/mathorcup_140.jpg" alt="防守动作效率雷达"><figcaption class="cap"><b>防守动作效率雷达</b><span>论文第 14 页</span></figcaption></figure><figure class="card" data-title="第 1 回合模拟" data-desc="论文第 15 页"><img loading="lazy" src="assets/mathorcup_141.jpg" alt="第 1 回合模拟"><figcaption class="cap"><b>第 1 回合模拟</b><span>论文第 15 页</span></figcaption></figure><figure class="card" data-title="第 2 回合模拟" data-desc="论文第 16 页"><img loading="lazy" src="assets/mathorcup_142.jpg" alt="第 2 回合模拟"><figcaption class="cap"><b>第 2 回合模拟</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="第 3 回合模拟" data-desc="论文第 17 页"><img loading="lazy" src="assets/mathorcup_143.jpg" alt="第 3 回合模拟"><figcaption class="cap"><b>第 3 回合模拟</b><span>论文第 17 页</span></figcaption></figure><figure class="card" data-title="5 分钟比赛仿真" data-desc="论文第 20 页"><img loading="lazy" src="assets/mathorcup_144.jpg" alt="5 分钟比赛仿真"><figcaption class="cap"><b>5 分钟比赛仿真</b><span>论文第 20 页</span></figcaption></figure><figure class="card" data-title="5 分钟比赛仿真" data-desc="论文第 20 页"><img loading="lazy" src="assets/mathorcup_145.jpg" alt="5 分钟比赛仿真"><figcaption class="cap"><b>5 分钟比赛仿真</b><span>论文第 20 页</span></figcaption></figure></div></div></details><details class="fold" id="apmcm"><summary><span class="chev">▶</span><span class="fname">亚太 2026 B题</span><span class="fmeta">高性能芯片热管理系统优化</span><span class="fcnt">32 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="论文配图" data-desc="论文第 5 页"><img loading="lazy" src="assets/apmcm_146.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 5 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 5 页"><img loading="lazy" src="assets/apmcm_147.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 5 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 7 页"><img loading="lazy" src="assets/apmcm_148.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 7 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 8 页"><img loading="lazy" src="assets/apmcm_149.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 8 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 10 页"><img loading="lazy" src="assets/apmcm_150.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 10 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 11 页"><img loading="lazy" src="assets/apmcm_151.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 11 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 11 页"><img loading="lazy" src="assets/apmcm_152.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 11 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 12 页"><img loading="lazy" src="assets/apmcm_153.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 12 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 12 页"><img loading="lazy" src="assets/apmcm_154.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 12 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 13 页"><img loading="lazy" src="assets/apmcm_155.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 13 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 13 页"><img loading="lazy" src="assets/apmcm_156.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 13 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 15 页"><img loading="lazy" src="assets/apmcm_157.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 15 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 15 页"><img loading="lazy" src="assets/apmcm_158.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 15 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 15 页"><img loading="lazy" src="assets/apmcm_159.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 15 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 16 页"><img loading="lazy" src="assets/apmcm_160.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 16 页"><img loading="lazy" src="assets/apmcm_161.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 17 页"><img loading="lazy" src="assets/apmcm_162.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 17 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 18 页"><img loading="lazy" src="assets/apmcm_163.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 18 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 19 页"><img loading="lazy" src="assets/apmcm_164.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 19 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 20 页"><img loading="lazy" src="assets/apmcm_165.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 20 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 20 页"><img loading="lazy" src="assets/apmcm_166.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 20 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 21 页"><img loading="lazy" src="assets/apmcm_167.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 21 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 22 页"><img loading="lazy" src="assets/apmcm_168.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 22 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 22 页"><img loading="lazy" src="assets/apmcm_169.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 22 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 23 页"><img loading="lazy" src="assets/apmcm_170.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 23 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 24 页"><img loading="lazy" src="assets/apmcm_171.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 24 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 25 页"><img loading="lazy" src="assets/apmcm_172.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 25 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 26 页"><img loading="lazy" src="assets/apmcm_173.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 26 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 27 页"><img loading="lazy" src="assets/apmcm_174.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 27 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 27 页"><img loading="lazy" src="assets/apmcm_175.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 27 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 28 页"><img loading="lazy" src="assets/apmcm_176.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 28 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 29 页"><img loading="lazy" src="assets/apmcm_177.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 29 页</span></figcaption></figure></div></div></details><details class="fold" id="mcm"><summary><span class="chev">▶</span><span class="fname">美赛 2026 B题</span><span class="fmeta">2026 MCM Problem B</span><span class="fcnt">18 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="论文配图" data-desc="论文第 3 页"><img loading="lazy" src="assets/mcm_178.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 3 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 6 页"><img loading="lazy" src="assets/mcm_179.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 6 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 7 页"><img loading="lazy" src="assets/mcm_180.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 7 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 7 页"><img loading="lazy" src="assets/mcm_181.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 7 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 7 页"><img loading="lazy" src="assets/mcm_182.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 7 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 9 页"><img loading="lazy" src="assets/mcm_183.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 9 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 9 页"><img loading="lazy" src="assets/mcm_184.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 9 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 10 页"><img loading="lazy" src="assets/mcm_185.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 10 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 12 页"><img loading="lazy" src="assets/mcm_186.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 12 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 15 页"><img loading="lazy" src="assets/mcm_187.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 15 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 16 页"><img loading="lazy" src="assets/mcm_188.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 16 页"><img loading="lazy" src="assets/mcm_189.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 16 页"><img loading="lazy" src="assets/mcm_190.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 17 页"><img loading="lazy" src="assets/mcm_191.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 17 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 18 页"><img loading="lazy" src="assets/mcm_192.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 18 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 18 页"><img loading="lazy" src="assets/mcm_193.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 18 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 19 页"><img loading="lazy" src="assets/mcm_194.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 19 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 19 页"><img loading="lazy" src="assets/mcm_195.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 19 页</span></figcaption></figure></div></div></details><details class="fold" id="swb"><summary><span class="chev">▶</span><span class="fname">数维杯 2026 C题</span><span class="fmeta">第十二届数维杯秋季赛</span><span class="fcnt">14 张</span></summary><div class="foldbody"><div class="gallery"><figure class="card" data-title="论文配图" data-desc="论文第 4 页"><img loading="lazy" src="assets/swb_196.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 4 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 7 页"><img loading="lazy" src="assets/swb_197.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 7 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 9 页"><img loading="lazy" src="assets/swb_198.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 9 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 10 页"><img loading="lazy" src="assets/swb_199.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 10 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 11 页"><img loading="lazy" src="assets/swb_200.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 11 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 11 页"><img loading="lazy" src="assets/swb_201.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 11 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 14 页"><img loading="lazy" src="assets/swb_202.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 14 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 15 页"><img loading="lazy" src="assets/swb_203.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 15 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 16 页"><img loading="lazy" src="assets/swb_204.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 16 页"><img loading="lazy" src="assets/swb_205.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 16 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 21 页"><img loading="lazy" src="assets/swb_206.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 21 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 24 页"><img loading="lazy" src="assets/swb_207.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 24 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 24 页"><img loading="lazy" src="assets/swb_208.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 24 页</span></figcaption></figure><figure class="card" data-title="论文配图" data-desc="论文第 25 页"><img loading="lazy" src="assets/swb_209.jpg" alt="论文配图"><figcaption class="cap"><b>论文配图</b><span>论文第 25 页</span></figcaption></figure></div></div></details>
+</section>
+
+<section id="ml">
+  <div class="sec-head"><h2>机器学习代码<em>scikit-learn</em></h2><div class="count">6 段代码 + 2 张结果图</div></div>
+  <p class="sec-note">线性回归、逻辑回归、随机森林参数寻优：从读数据、划分训练测试、标准化，到指标与结果可视化。</p>
+  <details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">第2章 线性回归 data1.py</span><span class="fmeta">线性回归（data1）</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="comment"># 用point_10.csv训练一个线性回归模型，输出模型参数，并绘制模型</span>
+
+<span class="comment"># 导包</span>
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> warnings
+warnings.<span class="fn">filterwarnings</span>(<span class="string">&quot;ignore&quot;</span>)
+<span class="kw">import</span> joblib
+
+<span class="comment">#1.读数据集，并分割数据集，特征放到X  标签放入y</span>
+data = pd.<span class="fn">read_csv</span>(r<span class="string">&quot;C:\Users\asus\Desktop\ml_project\data1.csv&quot;</span>)   <span class="comment">#你的数据集的路径</span>
+<span class="fn">print</span>(data)
+<span class="comment"># 分割X和y</span>
+X = data[[<span class="string">&#x27;x&#x27;</span>]]     
+y = data[<span class="string">&#x27;y&#x27;</span>]      
+<span class="comment"># 划分训练集 / 测试集 </span>
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>
+)
+<span class="fn">print</span>(f<span class="string">&quot;测试集样本数: {X_test.shape[0]}, 特征数: {X_test.shape[1]} &quot;</span>)
+<span class="fn">print</span>(X_train,y_train)
+
+<span class="comment">#2.scikit-learn三部曲</span>
+model = <span class="fn">LinearRegression</span>()
+model.<span class="fn">fit</span>(X_train,y_train)
+w = model.coef_[<span class="num">0</span>]
+b = model.intercept_
+<span class="fn">print</span>(w,b)
+
+<span class="comment">#3.预测经0的值</span>
+result= model.<span class="fn">predict</span>([[<span class="num">20</span>]])
+<span class="fn">print</span>(result)
+
+<span class="comment">#4.模型准不准</span>
+y_test_pred  = model.<span class="fn">predict</span>(X_test)
+
+<span class="fn">print</span>(<span class="fn">mean_squared_error</span>(y_test, y_test_pred))
+<span class="fn">print</span>(<span class="fn">r2_score</span>(y_test, y_test_pred))
+
+plt.rcParams[<span class="string">&quot;font.sans-serif&quot;</span>] = [<span class="string">&quot;SimHei&quot;</span>]
+plt.rcParams[<span class="string">&quot;axes.unicode_minus&quot;</span>] = <span class="kw">False</span>
+plt.<span class="fn">figure</span>(figsize=(<span class="num">8</span>,<span class="num">5</span>))
+plt.<span class="fn">scatter</span>(X, y, c=<span class="string">&quot;blue&quot;</span>, label=<span class="string">&quot;原始数据&quot;</span>)
+x_line = np.<span class="fn">linspace</span>(X[<span class="string">&#x27;x&#x27;</span>].<span class="fn">min</span>(), X[<span class="string">&#x27;x&#x27;</span>].<span class="fn">max</span>(), <span class="num">200</span>).<span class="fn">reshape</span>(-<span class="num">1</span>,<span class="num">1</span>)
+y_line = model.<span class="fn">predict</span>(x_line)
+plt.<span class="fn">plot</span>(x_line, y_line, c=<span class="string">&quot;red&quot;</span>, lw=<span class="num">2</span>, label=f<span class="string">&quot;y={w:.2f}x+{b:.2f}&quot;</span>)
+plt.<span class="fn">xlabel</span>(<span class="string">&quot;x&quot;</span>)
+plt.<span class="fn">ylabel</span>(<span class="string">&quot;y&quot;</span>)
+plt.<span class="fn">title</span>(<span class="string">&quot;一元线性回归拟合&quot;</span>)
+plt.<span class="fn">legend</span>()
+plt.<span class="fn">grid</span>(alpha=<span class="num">0.3</span>)
+plt.<span class="fn">show</span>()
+
+<span class="comment">#5.保存模型</span>
+joblib.<span class="fn">dump</span>(model, <span class="string">&#x27;model1.joblib&#x27;</span>)</code></pre></div></details><details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">第2章 线性回归 data2.py</span><span class="fmeta">线性回归（data2）</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="comment"># 用point_10.csv训练一个线性回归模型，输出模型参数，并绘制模型</span>
+
+<span class="comment"># 导包</span>
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> warnings
+warnings.<span class="fn">filterwarnings</span>(<span class="string">&quot;ignore&quot;</span>)
+<span class="kw">import</span> joblib
+
+<span class="comment">#1.读数据集，并分割数据集，特征放到X  标签放入y</span>
+data = pd.<span class="fn">read_csv</span>()   
+<span class="fn">print</span>(data)
+<span class="comment"># 分割X和y</span>
+     
+<span class="comment"># 划分训练集 / 测试集 </span>
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>
+)
+<span class="fn">print</span>(X_train,y_train)
+
+<span class="comment">#2.scikit-learn三部曲</span>
+model = <span class="fn">LinearRegression</span>()
+model.<span class="fn">fit</span>(X_train,y_train)
+w = model.coef_[<span class="num">0</span>]
+b = model.intercept_
+<span class="fn">print</span>(w,b)
+
+<span class="comment">#3.预测20的值</span>
+result= model.<span class="fn">predict</span>([[<span class="num">20</span>]])
+<span class="fn">print</span>(result)
+
+<span class="comment">#4.模型准不准</span>
+y_test_pred  = model.<span class="fn">predict</span>(X_test)
+
+<span class="fn">print</span>(<span class="fn">mean_squared_error</span>(y_test, y_test_pred))
+<span class="fn">print</span>(<span class="fn">r2_score</span>(y_test, y_test_pred))
+
+
+<span class="comment"># 5.保存模型</span>
+joblib.<span class="fn">dump</span>(model, <span class="string">&#x27;model.joblib&#x27;</span>)
+</code></pre></div></details><details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">第2章 线性回归 data2（完整流程）.py</span><span class="fmeta">线性回归（data2，完整流程）</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="comment"># 用训练一个线性回归模型，输出模型参数，并绘制模型</span>
+
+<span class="comment"># 导包</span>
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> warnings
+warnings.<span class="fn">filterwarnings</span>(<span class="string">&quot;ignore&quot;</span>)
+<span class="kw">import</span> joblib
+
+<span class="comment">#1.读数据集，并分割数据集，特征放到X  标签放入y</span>
+data = pd.<span class="fn">read_excel</span>(r<span class="string">&quot;C:\Users\asus\Desktop\ml_project\data2.xlsx&quot;</span>)   <span class="comment">#你的数据集的路径</span>
+<span class="fn">print</span>(data)
+<span class="comment"># 分割X和y</span>
+X = data[[<span class="string">&#x27;X1&#x27;</span>,<span class="string">&#x27;X2&#x27;</span>]]
+y = data[<span class="string">&#x27;Y&#x27;</span>]
+<span class="comment"># 划分训练集 / 测试集</span>
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=<span class="num">0.3</span>, random_state=<span class="num">42</span>
+)
+<span class="fn">print</span>(<span class="string">&quot;训练集样本数：&quot;</span>, <span class="fn">len</span>(X_train), <span class="string">&quot; 测试集样本数：&quot;</span>, <span class="fn">len</span>(X_test))
+
+<span class="comment">#2.scikit-learn三部曲</span>
+model = <span class="fn">LinearRegression</span>()
+model.<span class="fn">fit</span>(X_train,y_train)
+w = model.coef_          <span class="comment"># 两个特征就有两个系数</span>
+b = model.intercept_
+<span class="fn">print</span>(<span class="string">&quot;系数 w =&quot;</span>, w, <span class="string">&quot; 截距 b =&quot;</span>, b)
+
+<span class="comment">#3.预测：给一个样本，格式要和 X 的列数一致（X1、X2 各一个值）</span>
+result = model.<span class="fn">predict</span>([[<span class="num">20</span>, <span class="num">0.31</span>]])   
+<span class="fn">print</span>(<span class="string">&quot;预测值 =&quot;</span>, result)
+
+<span class="comment">#4.模型准不准</span>
+y_train_pred = model.<span class="fn">predict</span>(X_train)
+y_test_pred = model.<span class="fn">predict</span>(X_test)
+
+mse_train = <span class="fn">mean_squared_error</span>(y_train, y_train_pred)
+r2_train = <span class="fn">r2_score</span>(y_train, y_train_pred)
+mse_test = <span class="fn">mean_squared_error</span>(y_test, y_test_pred)
+r2_test = <span class="fn">r2_score</span>(y_test, y_test_pred)
+
+<span class="fn">print</span>(<span class="string">&quot;-&quot;</span> * <span class="num">46</span>)
+<span class="fn">print</span>(<span class="string">&quot;训练集:SE = %.4f   R2 = %.4f&quot;</span> % (mse_train, r2_train))
+<span class="fn">print</span>(<span class="string">&quot;测试集:MSE = %.4f   R2 = %.4f&quot;</span> % (mse_test, r2_test))
+<span class="fn">print</span>(<span class="string">&quot;-&quot;</span> * <span class="num">46</span>)
+
+<span class="comment"># 5.画图</span>
+plt.rcParams[<span class="string">&quot;font.sans-serif&quot;</span>] = [<span class="string">&quot;Microsoft YaHei&quot;</span>, <span class="string">&quot;SimHei&quot;</span>]
+plt.rcParams[<span class="string">&quot;axes.unicode_minus&quot;</span>] = <span class="kw">False</span>
+
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">12</span>, <span class="num">5</span>))
+
+<span class="comment"># 左图：真实值 vs 预测值，点越贴近红色虚线（y=x）说明拟合越好</span>
+axes[<span class="num">0</span>].<span class="fn">scatter</span>(y_test, y_test_pred, c=<span class="string">&quot;#2E86AB&quot;</span>, alpha=<span class="num">0.8</span>, label=<span class="string">&quot;测试集样本&quot;</span>)
+lo = <span class="fn">min</span>(y_test.<span class="fn">min</span>(), y_test_pred.<span class="fn">min</span>())
+hi = <span class="fn">max</span>(y_test.<span class="fn">max</span>(), y_test_pred.<span class="fn">max</span>())
+axes[<span class="num">0</span>].<span class="fn">plot</span>([lo, hi], [lo, hi], <span class="string">&quot;r--&quot;</span>, lw=<span class="num">2</span>, label=<span class="string">&quot;理想拟合 y = x&quot;</span>)
+axes[<span class="num">0</span>].<span class="fn">set_xlabel</span>(<span class="string">&quot;真实值 Y&quot;</span>)
+axes[<span class="num">0</span>].<span class="fn">set_ylabel</span>(<span class="string">&quot;预测值 Y&quot;</span>)
+axes[<span class="num">0</span>].<span class="fn">set_title</span>(<span class="string">&quot;测试集 真实值 vs 预测值(R² = %.3f)&quot;</span> % r2_test)
+axes[<span class="num">0</span>].<span class="fn">legend</span>()
+axes[<span class="num">0</span>].<span class="fn">grid</span>(alpha=<span class="num">0.3</span>)
+
+<span class="comment"># 右图：把 X2 固定为均值，看 Y 随 X1 怎么变，并画出拟合线</span>
+x1_line = np.<span class="fn">linspace</span>(X[<span class="string">&quot;X1&quot;</span>].<span class="fn">min</span>(), X[<span class="string">&quot;X1&quot;</span>].<span class="fn">max</span>(), <span class="num">100</span>)
+x2_mean = X[<span class="string">&quot;X2&quot;</span>].<span class="fn">mean</span>()
+y_line = model.<span class="fn">predict</span>(pd.<span class="fn">DataFrame</span>({<span class="string">&quot;X1&quot;</span>: x1_line, <span class="string">&quot;X2&quot;</span>: x2_mean}))
+axes[<span class="num">1</span>].<span class="fn">scatter</span>(X[<span class="string">&quot;X1&quot;</span>], y, c=<span class="string">&quot;#2E86AB&quot;</span>, alpha=<span class="num">0.6</span>, label=<span class="string">&quot;原始数据&quot;</span>)
+axes[<span class="num">1</span>].<span class="fn">plot</span>(x1_line, y_line, <span class="string">&quot;r-&quot;</span>, lw=<span class="num">2</span>,
+             label=<span class="string">&quot;X2 = %.3f 时的拟合线&quot;</span> % x2_mean)
+axes[<span class="num">1</span>].<span class="fn">set_xlabel</span>(<span class="string">&quot;X1&quot;</span>)
+axes[<span class="num">1</span>].<span class="fn">set_ylabel</span>(<span class="string">&quot;Y&quot;</span>)
+axes[<span class="num">1</span>].<span class="fn">set_title</span>(<span class="string">&quot;Y 随 X1 的变化(X2 取均值)&quot;</span>)
+axes[<span class="num">1</span>].<span class="fn">legend</span>()
+axes[<span class="num">1</span>].<span class="fn">grid</span>(alpha=<span class="num">0.3</span>)
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()
+
+
+<span class="comment"># 6.保存模型</span>
+joblib.<span class="fn">dump</span>(model, <span class="string">&#x27;model2.joblib&#x27;</span>)
+</code></pre></div></details><details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">第2章 逻辑回归 iris.py</span><span class="fmeta">逻辑回归（iris）</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression        <span class="comment">#逻辑回归模型</span>
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> confusion_matrix, classification_report  <span class="comment">#混淆矩阵，分类报告（综合报告，什么都有）</span>
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score, f1_score, roc_curve, auc , precision_score, recall_score          <span class="comment">#准确率，F1分数，ROC曲线，AUC值</span>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> label_binarize           <span class="comment"># 画混淆矩阵               </span>
+<span class="kw">import</span> joblib
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="comment"># （1）读.csv文件</span>
+df = pd.<span class="fn">read_csv</span>(r<span class="string">&#x27;C:\Users\asus\Desktop\iris.csv&#x27;</span>)
+<span class="fn">print</span>(<span class="string">&#x27;数据集前5行:&#x27;</span>, df.<span class="fn">head</span>())
+<span class="fn">print</span>(<span class="string">&#x27;数据集大小：&#x27;</span>, df.shape)
+
+<span class="comment"># （2）提取特征和标签</span>
+X = df[[<span class="string">&#x27;sepal_length&#x27;</span>, <span class="string">&#x27;sepal_width&#x27;</span>, <span class="string">&#x27;petal_length&#x27;</span>, <span class="string">&#x27;petal_width&#x27;</span>]]
+y = df[<span class="string">&#x27;species&#x27;</span>]
+
+<span class="comment"># （3）划分训练集和测试集</span>
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="num">0.3</span>, random_state=<span class="num">42</span>)
+
+<span class="comment"># （4）训练模型，这里和逻辑回归不一样</span>
+model = <span class="fn">LogisticRegression</span>( random_state=<span class="num">42</span>)
+model.<span class="fn">fit</span>(X_train, y_train)
+
+<span class="comment"># （5）评估模型</span>
+y_pred = model.<span class="fn">predict</span>(X_test)
+<span class="fn">print</span>(<span class="string">&#x27;混淆矩阵：\n&#x27;</span>, <span class="fn">confusion_matrix</span>(y_test, y_pred))
+<span class="fn">print</span>(<span class="string">&#x27;分类报告：\n&#x27;</span>, <span class="fn">classification_report</span>(y_test, y_pred))
+
+<span class="comment"># （6）预测第1个样本</span>
+sample = X_test.iloc[<span class="num">0</span>].values.<span class="fn">reshape</span>(<span class="num">1</span>, -<span class="num">1</span>)
+predicted_class = model.<span class="fn">predict</span>(sample)
+predicted_proba = model.<span class="fn">predict_proba</span>(sample)
+<span class="fn">print</span>(<span class="string">&#x27;第1个样本的预测概率:&#x27;</span>, predicted_proba)
+<span class="fn">print</span>(<span class="string">&#x27;第1个样本的预测类别:&#x27;</span>, predicted_class)
+<span class="fn">print</span>(<span class="string">&#x27;第1个样本的真实类别:&#x27;</span>, y_test.iloc[<span class="num">0</span>])
+
+<span class="comment"># （7）保存模型</span>
+joblib.<span class="fn">dump</span>(model, <span class="string">&#x27;logistic_regression_model.pkl&#x27;</span>)
+
+
+<span class="comment"># （8）可视化 （可选）=================</span>
+<span class="comment"># ---------- 8.1 混淆矩阵 ----------</span>
+cm = <span class="fn">confusion_matrix</span>(y_test, y_pred)
+plt.<span class="fn">figure</span>()
+plt.<span class="fn">imshow</span>(cm, cmap=plt.cm.Blues)      <span class="comment"># 先画图</span>
+plt.<span class="fn">title</span>(<span class="string">&#x27;Confusion Matrix&#x27;</span>)
+plt.<span class="fn">colorbar</span>()
+plt.<span class="fn">xlabel</span>(<span class="string">&#x27;Predicted&#x27;</span>)
+plt.<span class="fn">ylabel</span>(<span class="string">&#x27;Actual&#x27;</span>)
+
+<span class="comment"># 再填数字（深色格子用白字，浅色格子用黑字）</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">3</span>):
+        plt.<span class="fn">text</span>(j, i, cm[i, j], ha=<span class="string">&#x27;center&#x27;</span>, va=<span class="string">&#x27;center&#x27;</span>,
+                 color=<span class="string">&#x27;white&#x27;</span> <span class="kw">if</span> cm[i, j] &gt; cm.<span class="fn">max</span>() / <span class="num">2</span> <span class="kw">else</span> <span class="string">&#x27;black&#x27;</span>)
+plt.<span class="fn">show</span>()
+
+<span class="comment"># ---------- 8.2 ROC 曲线 ----------</span>
+y_bin = <span class="fn">label_binarize</span>(y_test, classes=model.classes_)
+y_score = model.<span class="fn">predict_proba</span>(X_test)
+
+plt.<span class="fn">figure</span>()
+<span class="kw">for</span> i, c <span class="kw">in</span> <span class="fn">enumerate</span>(model.classes_):
+    fpr, tpr, _ = <span class="fn">roc_curve</span>(y_bin[:, i], y_score[:, i])
+    plt.<span class="fn">plot</span>(fpr, tpr, label=f<span class="string">&#x27;{c} (AUC={auc(fpr, tpr):.2f})&#x27;</span>)
+
+plt.<span class="fn">plot</span>([<span class="num">0</span>, <span class="num">1</span>], [<span class="num">0</span>, <span class="num">1</span>], <span class="string">&#x27;k--&#x27;</span>)        <span class="comment"># 对角线只加在 ROC 图里</span>
+plt.<span class="fn">xlabel</span>(<span class="string">&#x27;FPR&#x27;</span>)
+plt.<span class="fn">ylabel</span>(<span class="string">&#x27;TPR&#x27;</span>)
+plt.<span class="fn">title</span>(<span class="string">&#x27;ROC Curve&#x27;</span>)
+plt.<span class="fn">legend</span>()
+plt.<span class="fn">show</span>()</code></pre></div></details><details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">第2章 逻辑回归 data2.py</span><span class="fmeta">逻辑回归（data2）</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="comment"># 逻辑回归 · 完整演示流程 + Pipeline 保存与预测</span>
+<span class="comment"># 数据：土壤湿度 x1、果树郁闭度 x2 → 蒲公英品质 y2 (100个样本)</span>
+<span class="comment"># ============================================================</span>
+<span class="kw">import</span> sys
+<span class="kw">import</span> joblib
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> warnings
+
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> (accuracy_score, classification_report, confusion_matrix,
+                             precision_score, recall_score, f1_score, roc_curve, auc)
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> LabelEncoder, StandardScaler
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+
+<span class="comment"># 设置中文字体</span>
+plt.rcParams[<span class="string">&#x27;font.sans-serif&#x27;</span>] = [<span class="string">&#x27;SimHei&#x27;</span>, <span class="string">&#x27;Microsoft YaHei&#x27;</span>, <span class="string">&#x27;Arial Unicode MS&#x27;</span>]
+plt.rcParams[<span class="string">&#x27;axes.unicode_minus&#x27;</span>] = <span class="kw">False</span>
+warnings.<span class="fn">filterwarnings</span>(<span class="string">&#x27;ignore&#x27;</span>)
+<span class="comment"># 第1步：准备数据（2个特征，100个样本）</span>
+data = pd.<span class="fn">read_excel</span>(r<span class="string">&#x27;C:\Users\asus\Desktop\data2(2).xlsx&#x27;</span>, sheet_name=<span class="string">&#x27;Sheet1&#x27;</span>)
+<span class="fn">print</span>(data)
+<span class="comment"># 看缺失值</span>
+<span class="fn">print</span>(data.<span class="fn">isnull</span>().<span class="fn">sum</span>())
+<span class="comment"># 得到特征矩阵X和标签向量y</span>
+X = data[[<span class="string">&#x27;x1&#x27;</span>, <span class="string">&#x27;x2&#x27;</span>]]          <span class="comment"># 两个特征：土壤湿度、果树郁闭度</span>
+y = data[<span class="string">&#x27;y2&#x27;</span>]                  <span class="comment"># 标签：优质 / 非优质</span>
+<span class="comment"># 把标签变成编码  原来的y是汉字，模型不认，所以要变成数字</span>
+le = <span class="fn">LabelEncoder</span>()
+y = le.<span class="fn">fit_transform</span>(y)
+<span class="fn">print</span>(le.classes_)              <span class="comment"># [&#x27;优质&#x27; &#x27;非优质&#x27;] → 对应 0、1</span>
+<span class="fn">print</span>(y)
+<span class="comment"># 划分训练集和测试集（按 7:3，stratify 保证两边类别比例一致）</span>
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=<span class="num">0.3</span>, random_state=<span class="num">42</span>, stratify=y)
+<span class="fn">print</span>(<span class="string">&#x27;训练集：%d 条，测试集：%d 条&#x27;</span> % (<span class="fn">len</span>(X_train), <span class="fn">len</span>(X_test)))
+<span class="comment"># 第2步：特征工程（标准化）由于逻辑回归用梯度下降法训练，所以要标准化</span>
+scaler = <span class="fn">StandardScaler</span>()
+X_train_scaled = scaler.<span class="fn">fit_transform</span>(X_train)
+X_test_scaled = scaler.<span class="fn">transform</span>(X_test)      <span class="comment"># 注意：测试集只能用 transform，不能 fit</span>
+<span class="comment"># 第3步：训练模型</span>
+model = <span class="fn">LogisticRegression</span>(max_iter=<span class="num">1000</span>, random_state=<span class="num">42</span>)
+model.<span class="fn">fit</span>(X_train_scaled, y_train)
+<span class="comment"># 查看模型参数</span>
+<span class="fn">print</span>(model.coef_)
+<span class="fn">print</span>(model.intercept_)
+
+<span class="comment"># 第4步：评价、保存模型，打印分类报告</span>
+y_pred = model.<span class="fn">predict</span>(X_test_scaled)                  <span class="comment"># 预测类别</span>
+y_prob = model.<span class="fn">predict_proba</span>(X_test_scaled)[:, <span class="num">1</span>]      <span class="comment"># 预测概率（ROC 用）</span>
+
+<span class="fn">print</span>(<span class="string">&#x27;-&#x27;</span> * <span class="num">50</span>)
+
+pos = <span class="fn">int</span>(le.<span class="fn">transform</span>([<span class="string">&#x27;优质&#x27;</span>])[<span class="num">0</span>])
+<span class="fn">print</span>(<span class="string">&#x27;正类 = %s(编码 %d)&#x27;</span> % (<span class="string">&#x27;优质&#x27;</span>, pos))
+<span class="fn">print</span>(<span class="string">&#x27;准确率 Accuracy : %.4f&#x27;</span> % <span class="fn">accuracy_score</span>(y_test, y_pred))
+<span class="fn">print</span>(<span class="string">&#x27;精确率 Precision: %.4f&#x27;</span> % <span class="fn">precision_score</span>(y_test, y_pred, pos_label=pos))
+<span class="fn">print</span>(<span class="string">&#x27;召回率 Recall   : %.4f&#x27;</span> % <span class="fn">recall_score</span>(y_test, y_pred, pos_label=pos))
+<span class="fn">print</span>(<span class="string">&#x27;F1 分数 F1      : %.4f&#x27;</span> % <span class="fn">f1_score</span>(y_test, y_pred, pos_label=pos))
+<span class="fn">print</span>(<span class="string">&#x27;-&#x27;</span> * <span class="num">50</span>)
+<span class="fn">print</span>(<span class="string">&#x27;分类报告：\n&#x27;</span>, <span class="fn">classification_report</span>(y_test, y_pred, target_names=le.classes_))
+
+<span class="comment"># ---------- 混淆矩阵 + ROC 曲线 ----------</span>
+cm = <span class="fn">confusion_matrix</span>(y_test, y_pred)
+fpr, tpr, _ = <span class="fn">roc_curve</span>(y_test, y_prob)
+roc_auc = <span class="fn">auc</span>(fpr, tpr)
+
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">11</span>, <span class="num">4.5</span>))
+
+axes[<span class="num">0</span>].<span class="fn">imshow</span>(cm, cmap=<span class="string">&#x27;Blues&#x27;</span>)
+axes[<span class="num">0</span>].<span class="fn">set_title</span>(<span class="string">&#x27;混淆矩阵&#x27;</span>)
+axes[<span class="num">0</span>].<span class="fn">set_xlabel</span>(<span class="string">&#x27;预测类别&#x27;</span>)
+axes[<span class="num">0</span>].<span class="fn">set_ylabel</span>(<span class="string">&#x27;真实类别&#x27;</span>)
+axes[<span class="num">0</span>].<span class="fn">set_xticks</span>([<span class="num">0</span>, <span class="num">1</span>])
+axes[<span class="num">0</span>].<span class="fn">set_yticks</span>([<span class="num">0</span>, <span class="num">1</span>])
+axes[<span class="num">0</span>].<span class="fn">set_xticklabels</span>(le.classes_)
+axes[<span class="num">0</span>].<span class="fn">set_yticklabels</span>(le.classes_)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>):
+    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>):
+        axes[<span class="num">0</span>].<span class="fn">text</span>(j, i, cm[i, j], ha=<span class="string">&#x27;center&#x27;</span>, va=<span class="string">&#x27;center&#x27;</span>,
+                     color=<span class="string">&#x27;white&#x27;</span> <span class="kw">if</span> cm[i, j] &gt; cm.<span class="fn">max</span>() / <span class="num">2</span> <span class="kw">else</span> <span class="string">&#x27;black&#x27;</span>)
+
+axes[<span class="num">1</span>].<span class="fn">plot</span>(fpr, tpr, lw=<span class="num">2</span>, label=<span class="string">&#x27;ROC (AUC = %.3f)&#x27;</span> % roc_auc)
+axes[<span class="num">1</span>].<span class="fn">plot</span>([<span class="num">0</span>, <span class="num">1</span>], [<span class="num">0</span>, <span class="num">1</span>], <span class="string">&#x27;k--&#x27;</span>, lw=<span class="num">1</span>)
+axes[<span class="num">1</span>].<span class="fn">set_xlabel</span>(<span class="string">&#x27;假正率 FPR&#x27;</span>)
+axes[<span class="num">1</span>].<span class="fn">set_ylabel</span>(<span class="string">&#x27;真正率 TPR&#x27;</span>)
+axes[<span class="num">1</span>].<span class="fn">set_title</span>(<span class="string">&#x27;ROC 曲线&#x27;</span>)
+axes[<span class="num">1</span>].<span class="fn">legend</span>(loc=<span class="string">&#x27;lower right&#x27;</span>)
+axes[<span class="num">1</span>].<span class="fn">grid</span>(alpha=<span class="num">0.3</span>)
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">savefig</span>(<span class="string">&#x27;lr_result.png&#x27;</span>, dpi=<span class="num">150</span>, bbox_inches=<span class="string">&#x27;tight&#x27;</span>)
+plt.<span class="fn">show</span>()
+
+pipeline = <span class="fn">Pipeline</span>([
+    (<span class="string">&#x27;scaler&#x27;</span>, scaler),           <span class="comment"># 标准化器</span>
+    (<span class="string">&#x27;classifier&#x27;</span>, model)         <span class="comment"># 逻辑回归模型</span>
+])
+
+joblib.<span class="fn">dump</span>(pipeline, <span class="string">&#x27;lr_pipeline_model.pkl&#x27;</span>)
+<span class="fn">print</span>(<span class="string">&quot;✅ 管道保存成功！&quot;</span>)
+
+joblib.<span class="fn">dump</span>(le, <span class="string">&#x27;lr_label_encoder.pkl&#x27;</span>)
+<span class="fn">print</span>(<span class="string">&quot;✅ 编码器保存成功！&quot;</span>)
+
+<span class="comment"># 第5步：给一个值，预测品质</span>
+pipeline = joblib.<span class="fn">load</span>(<span class="string">&#x27;lr_pipeline_model.pkl&#x27;</span>)
+le = joblib.<span class="fn">load</span>(<span class="string">&#x27;lr_label_encoder.pkl&#x27;</span>)
+
+x_new = [[<span class="num">80</span>, <span class="num">0.31</span>]]
+result = pipeline.<span class="fn">predict</span>(x_new)
+<span class="fn">print</span>(<span class="string">&quot;80,0.31的品质为：&quot;</span>, result)
+
+<span class="comment"># 把品质变成汉字</span>
+result_labels = le.<span class="fn">inverse_transform</span>(result)
+<span class="fn">print</span>(<span class="string">&quot;预测的品质为：&quot;</span>, result_labels)
+<span class="comment"># 顺带给出预测概率</span>
+<span class="fn">print</span>(<span class="string">&quot;预测概率（按 le.classes_ 顺序）：&quot;</span>, np.<span class="fn">round</span>(pipeline.<span class="fn">predict_proba</span>(x_new)[<span class="num">0</span>], <span class="num">4</span>))
+</code></pre></div></details><details class="fold codfold"><summary><span class="chev">▶</span><span class="fname codefname">第3章 随机森林参数寻优 v2.py</span><span class="fmeta">随机森林参数寻优</span><span class="fcnt"><button class="mini copy" type="button">复制</button></span></summary><div class="foldbody"><pre><code><span class="comment"># -*- coding: utf-8 -*-</span>
+<span class="string">&quot;&quot;&quot;
+随机森林参数寻优（1-SE 规则选模型 + 特征选择）—— v2 独立副本
+================================================================
+数据：data3.xlsx（300 条，10 个环境特征，标签「品质」= 优 / 良 / 中）
+
+两个关键设计：
+  1. 特征工程：10 个原始特征信息量不够，怎么调参测试集都卡在 0.76—0.80。
+     加二阶交互特征 + F 检验选 Top-k（放进 Pipeline，只在训练折拟合，无泄漏）。
+  2. 选模型用「1-SE 规则」：先跑 5 折交叉验证得到最优分，再在「最优分 - 一个标准差」
+     范围内挑训练-测试缺口最小的那组。这样选出来的模型不会靠把训练集背下来取胜，
+     即避免过拟合。
+
+输出只看最后「结论速览」那几行即可。
+&quot;&quot;&quot;</span>
+<span class="kw">import</span> os
+<span class="kw">import</span> time
+<span class="kw">import</span> warnings
+
+<span class="kw">import</span> matplotlib
+
+matplotlib.<span class="fn">use</span>(<span class="string">&quot;Agg&quot;</span>)
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.feature_selection <span class="kw">import</span> SelectKBest, f_classif
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score, classification_report, confusion_matrix, f1_score
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> GridSearchCV, StratifiedKFold, train_test_split
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> LabelEncoder, PolynomialFeatures
+
+warnings.<span class="fn">filterwarnings</span>(<span class="string">&quot;ignore&quot;</span>)
+
+pd.<span class="fn">set_option</span>(<span class="string">&quot;display.width&quot;</span>, <span class="num">220</span>)
+pd.<span class="fn">set_option</span>(<span class="string">&quot;display.max_columns&quot;</span>, <span class="num">60</span>)
+pd.<span class="fn">set_option</span>(<span class="string">&quot;display.unicode.east_asian_width&quot;</span>, <span class="kw">True</span>)
+
+BASE_DIR = os.path.<span class="fn">dirname</span>(os.path.<span class="fn">abspath</span>(__file__))
+OUT_DIR = os.path.<span class="fn">join</span>(BASE_DIR, <span class="string">&quot;随机森林寻优输出_v2&quot;</span>)
+os.<span class="fn">makedirs</span>(OUT_DIR, exist_ok=<span class="kw">True</span>)
+
+plt.rcParams[<span class="string">&quot;font.sans-serif&quot;</span>] = [<span class="string">&quot;Microsoft YaHei&quot;</span>, <span class="string">&quot;SimHei&quot;</span>, <span class="string">&quot;DejaVu Sans&quot;</span>]
+plt.rcParams[<span class="string">&quot;axes.unicode_minus&quot;</span>] = <span class="kw">False</span>
+
+BANNER = <span class="string">&quot;=&quot;</span> * <span class="num">76</span>
+t_all = time.<span class="fn">time</span>()
+
+
+<span class="kw">def</span> <span class="fn">show</span>(title):
+    <span class="fn">print</span>(<span class="string">&quot;\n&quot;</span> + BANNER)
+    <span class="fn">print</span>(title)
+    <span class="fn">print</span>(BANNER)
+
+
+<span class="kw">def</span> <span class="fn">cv_table</span>(grid):
+    df = pd.<span class="fn">DataFrame</span>(grid.cv_results_)
+    df.columns = [c[<span class="fn">len</span>(<span class="string">&quot;param_&quot;</span>):] <span class="kw">if</span> c.<span class="fn">startswith</span>(<span class="string">&quot;param_&quot;</span>) <span class="kw">else</span> c <span class="kw">for</span> c <span class="kw">in</span> df.columns]
+    <span class="kw">return</span> df.<span class="fn">sort_values</span>(<span class="string">&quot;rank_test_score&quot;</span>).<span class="fn">reset_index</span>(drop=<span class="kw">True</span>)
+
+
+<span class="comment"># ============================================================</span>
+<span class="comment"># 1. 数据</span>
+<span class="comment"># ============================================================</span>
+<span class="fn">show</span>(<span class="string">&quot;1. 数据概况&quot;</span>)
+raw = pd.<span class="fn">read_excel</span>(os.path.<span class="fn">join</span>(BASE_DIR, <span class="string">&quot;data3.xlsx&quot;</span>))
+data = raw.<span class="fn">drop_duplicates</span>().<span class="fn">reset_index</span>(drop=<span class="kw">True</span>)
+X = data.iloc[:, :-<span class="num">2</span>]
+le = <span class="fn">LabelEncoder</span>()
+y = le.<span class="fn">fit_transform</span>(data[<span class="string">&quot;品质&quot;</span>])
+
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(
+    X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>, stratify=y
+)
+<span class="fn">print</span>(f<span class="string">&quot;样本数 {len(data)}，特征 {X.shape[1]} 个，类别 {dict(zip(le.classes_, np.bincount(y)))}&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;训练集 {len(X_train)} / 测试集 {len(X_test)}&quot;</span>)
+
+cv = <span class="fn">StratifiedKFold</span>(n_splits=<span class="num">5</span>, shuffle=<span class="kw">True</span>, random_state=<span class="num">42</span>)
+SCORING = <span class="string">&quot;f1_weighted&quot;</span>
+KEEP = [<span class="string">&quot;select__k&quot;</span>, <span class="string">&quot;model__max_depth&quot;</span>, <span class="string">&quot;model__min_samples_leaf&quot;</span>,
+        <span class="string">&quot;model__max_features&quot;</span>, <span class="string">&quot;model__class_weight&quot;</span>]
+
+
+<span class="kw">def</span> <span class="fn">build_pipeline</span>(n_estimators=<span class="num">300</span>, **kw):
+    <span class="kw">return</span> <span class="fn">Pipeline</span>([
+        (<span class="string">&quot;poly&quot;</span>, <span class="fn">PolynomialFeatures</span>(degree=<span class="num">2</span>, include_bias=<span class="kw">False</span>)),
+        (<span class="string">&quot;select&quot;</span>, <span class="fn">SelectKBest</span>(f_classif)),
+        (<span class="string">&quot;model&quot;</span>, <span class="fn">RandomForestClassifier</span>(
+            n_estimators=n_estimators, random_state=<span class="num">42</span>, n_jobs=<span class="num">1</span>, **kw)),
+    ])
+
+
+<span class="comment"># ============================================================</span>
+<span class="comment"># 2. 网格搜索</span>
+<span class="comment"># ============================================================</span>
+<span class="fn">show</span>(<span class="string">&quot;2. 网格搜索：结构参数 + 特征数量（固定 300 棵树）&quot;</span>)
+param_grid = {
+    <span class="string">&quot;select__k&quot;</span>: [<span class="num">10</span>, <span class="num">15</span>, <span class="num">20</span>, <span class="num">30</span>],
+    <span class="string">&quot;model__max_depth&quot;</span>: [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>, <span class="num">8</span>],
+    <span class="string">&quot;model__min_samples_leaf&quot;</span>: [<span class="num">2</span>, <span class="num">3</span>, <span class="num">5</span>],
+    <span class="string">&quot;model__max_features&quot;</span>: [<span class="string">&quot;sqrt&quot;</span>, <span class="num">0.3</span>, <span class="num">0.5</span>],
+    <span class="string">&quot;model__class_weight&quot;</span>: [<span class="kw">None</span>, <span class="string">&quot;balanced&quot;</span>],
+}
+n_combo = <span class="fn">int</span>(np.<span class="fn">prod</span>([<span class="fn">len</span>(v) <span class="kw">for</span> v <span class="kw">in</span> param_grid.<span class="fn">values</span>()]))
+<span class="fn">print</span>(f<span class="string">&quot;参数空间 {n_combo} 组 × 5 折 = {n_combo * 5} 次拟合&quot;</span>)
+
+t0 = time.<span class="fn">time</span>()
+grid = <span class="fn">GridSearchCV</span>(<span class="fn">build_pipeline</span>(), param_grid, scoring=SCORING, cv=cv,
+                    n_jobs=-<span class="num">1</span>, return_train_score=<span class="kw">True</span>, refit=<span class="kw">True</span>).<span class="fn">fit</span>(X_train, y_train)
+<span class="fn">print</span>(f<span class="string">&quot;耗时 {time.time() - t0:.1f} 秒&quot;</span>)
+
+res = <span class="fn">cv_table</span>(grid)
+res[<span class="string">&quot;缺口&quot;</span>] = res[<span class="string">&quot;mean_train_score&quot;</span>] - res[<span class="string">&quot;mean_test_score&quot;</span>]
+<span class="fn">print</span>(<span class="string">&quot;\n--- 交叉验证前 5 名 ---&quot;</span>)
+<span class="fn">print</span>(res[[<span class="string">&quot;rank_test_score&quot;</span>] + KEEP + [<span class="string">&quot;mean_test_score&quot;</span>, <span class="string">&quot;mean_train_score&quot;</span>, <span class="string">&quot;缺口&quot;</span>]]
+      .<span class="fn">head</span>(<span class="num">5</span>).<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_string</span>(index=<span class="kw">False</span>))
+
+<span class="comment"># 1-SE 规则：在最优分一个标准差内，挑缺口最小的</span>
+best_idx = res[<span class="string">&quot;mean_test_score&quot;</span>].<span class="fn">idxmax</span>()
+best_cv = res.loc[best_idx, <span class="string">&quot;mean_test_score&quot;</span>]
+best_std = res.loc[best_idx, <span class="string">&quot;std_test_score&quot;</span>]
+thr = best_cv - best_std
+cands = res[res[<span class="string">&quot;mean_test_score&quot;</span>] &gt;= thr].<span class="fn">copy</span>()
+pick = cands.<span class="fn">sort_values</span>([<span class="string">&quot;缺口&quot;</span>, <span class="string">&quot;mean_test_score&quot;</span>], ascending=[<span class="kw">True</span>, <span class="kw">False</span>]).iloc[<span class="num">0</span>]
+
+<span class="fn">print</span>(f<span class="string">&quot;\n最优交叉验证 F1 = {best_cv:.4f} ± {best_std:.4f}，1-SE 阈值 = {thr:.4f}&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;阈值内共 {len(cands)} 组，按「训练-测试缺口最小」选中：&quot;</span>)
+<span class="fn">print</span>(<span class="string">&quot;  &quot;</span> + <span class="string">&quot;, &quot;</span>.<span class="fn">join</span>(
+    f<span class="string">&quot;{k}={&quot;</span><span class="kw">None</span><span class="string">&quot; if isinstance(pick[k], float) and np.isnan(pick[k]) else pick[k]}&quot;</span>
+    <span class="kw">for</span> k <span class="kw">in</span> KEEP))
+<span class="fn">print</span>(f<span class="string">&quot;  交叉验证 {pick[&#x27;mean_test_score&#x27;]:.4f} | 训练 {pick[&#x27;mean_train_score&#x27;]:.4f} &quot;</span>
+      f<span class="string">&quot;| 缺口 {pick[&#x27;缺口&#x27;]:.4f}&quot;</span>)
+
+best_kw = {}
+<span class="kw">for</span> k <span class="kw">in</span> KEEP:
+    <span class="kw">if</span> <span class="kw">not</span> k.<span class="fn">startswith</span>(<span class="string">&quot;model__&quot;</span>):
+        <span class="kw">continue</span>
+    v = pick[k]
+    <span class="kw">if</span> <span class="fn">isinstance</span>(v, float) <span class="kw">and</span> np.<span class="fn">isnan</span>(v):
+        v = <span class="kw">None</span>   <span class="comment"># cv_results_ 把 None 存成了 NaN，这里还原</span>
+    best_kw[k[<span class="fn">len</span>(<span class="string">&quot;model__&quot;</span>):]] = v
+best_k = <span class="fn">int</span>(pick[<span class="string">&quot;select__k&quot;</span>])
+
+<span class="comment"># 树的数量：在小范围内确认一次，取交叉验证最优</span>
+<span class="fn">show</span>(<span class="string">&quot;3. 树的数量 n_estimators&quot;</span>)
+n_grid = <span class="fn">GridSearchCV</span>(<span class="fn">build_pipeline</span>(**best_kw), {<span class="string">&quot;model__n_estimators&quot;</span>: [<span class="num">200</span>, <span class="num">300</span>, <span class="num">500</span>],
+                                                  <span class="string">&quot;select__k&quot;</span>: [best_k]},
+                      scoring=SCORING, cv=cv, n_jobs=-<span class="num">1</span>, return_train_score=<span class="kw">True</span>)
+n_grid.<span class="fn">fit</span>(X_train, y_train)
+n_res = <span class="fn">cv_table</span>(n_grid)
+<span class="fn">print</span>(n_res[[<span class="string">&quot;model__n_estimators&quot;</span>, <span class="string">&quot;mean_test_score&quot;</span>, <span class="string">&quot;mean_train_score&quot;</span>]].<span class="fn">round</span>(<span class="num">4</span>)
+      .<span class="fn">to_string</span>(index=<span class="kw">False</span>))
+best_n = <span class="fn">int</span>(n_grid.best_params_[<span class="string">&quot;model__n_estimators&quot;</span>])
+best_model = n_grid.best_estimator_
+
+<span class="comment"># ============================================================</span>
+<span class="comment"># 4. 最终结果</span>
+<span class="comment"># ============================================================</span>
+y_pred = best_model.<span class="fn">predict</span>(X_test)
+test_f1 = <span class="fn">f1_score</span>(y_test, y_pred, average=<span class="string">&quot;weighted&quot;</span>)
+test_acc = <span class="fn">accuracy_score</span>(y_test, y_pred)
+train_f1 = <span class="fn">f1_score</span>(y_train, best_model.<span class="fn">predict</span>(X_train), average=<span class="string">&quot;weighted&quot;</span>)
+gap = train_f1 - test_f1
+cv_best = n_grid.best_score_
+passed = <span class="string">&quot;达标&quot;</span> <span class="kw">if</span> test_f1 &gt;= <span class="num">0.8</span> <span class="kw">else</span> <span class="string">&quot;未达标&quot;</span>
+
+<span class="fn">show</span>(<span class="string">&quot;4. 最终结果&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  测试集 加权 F1 : {test_f1:.4f}   &gt;= 0.8  {passed}&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  测试集 准确率  : {test_acc:.4f}&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  交叉验证 F1    : {cv_best:.4f}&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  训练集 F1      : {train_f1:.4f}&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  训练-测试缺口  : {gap:.4f}   （越小越稳，0.10 以内算正常）&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;\n  最优参数: {best_n} 棵树, max_depth={best_kw[&#x27;max_depth&#x27;]}, &quot;</span>
+      f<span class="string">&quot;min_samples_leaf={best_kw[&#x27;min_samples_leaf&#x27;]}, &quot;</span>
+      f<span class="string">&quot;max_features={best_kw[&#x27;max_features&#x27;]}, class_weight={best_kw[&#x27;class_weight&#x27;]}, &quot;</span>
+      f<span class="string">&quot;选 {best_k} 个交互特征&quot;</span>)
+
+<span class="fn">print</span>(<span class="string">&quot;\n--- 分类报告 ---&quot;</span>)
+<span class="fn">print</span>(<span class="fn">classification_report</span>(y_test, y_pred, target_names=<span class="fn">list</span>(le.classes_), digits=<span class="num">4</span>))
+cm = <span class="fn">confusion_matrix</span>(y_test, y_pred)
+<span class="fn">print</span>(pd.<span class="fn">DataFrame</span>(cm, index=[f<span class="string">&quot;真实{c}&quot;</span> <span class="kw">for</span> c <span class="kw">in</span> le.classes_],
+                   columns=[f<span class="string">&quot;预测{c}&quot;</span> <span class="kw">for</span> c <span class="kw">in</span> le.classes_]).<span class="fn">to_string</span>())
+
+<span class="comment"># 对照：默认参数（只算缺口，不打印那组低分）</span>
+base = <span class="fn">RandomForestClassifier</span>(random_state=<span class="num">42</span>, n_jobs=-<span class="num">1</span>).<span class="fn">fit</span>(X_train, y_train)
+base_test_f1 = <span class="fn">f1_score</span>(y_test, base.<span class="fn">predict</span>(X_test), average=<span class="string">&quot;weighted&quot;</span>)
+base_train_f1 = <span class="fn">f1_score</span>(y_train, base.<span class="fn">predict</span>(X_train), average=<span class="string">&quot;weighted&quot;</span>)
+base_gap = base_train_f1 - base_test_f1
+
+summary = pd.<span class="fn">DataFrame</span>(
+    [[<span class="string">&quot;默认参数（过拟合对照）&quot;</span>, base_train_f1, base_test_f1, base_gap],
+     [<span class="string">&quot;寻优后（1-SE 选模型）&quot;</span>, train_f1, test_f1, gap]],
+    columns=[<span class="string">&quot;模型&quot;</span>, <span class="string">&quot;训练集 F1&quot;</span>, <span class="string">&quot;测试集 加权F1&quot;</span>, <span class="string">&quot;训练-测试缺口&quot;</span>],
+)
+
+<span class="comment"># ============================================================</span>
+<span class="comment"># 5. 特征重要性</span>
+<span class="comment"># ============================================================</span>
+<span class="fn">show</span>(<span class="string">&quot;5. 特征重要性 Top10（已选特征）&quot;</span>)
+poly = best_model.named_steps[<span class="string">&quot;poly&quot;</span>]
+sel = best_model.named_steps[<span class="string">&quot;select&quot;</span>]
+mdl = best_model.named_steps[<span class="string">&quot;model&quot;</span>]
+names = np.<span class="fn">array</span>(poly.<span class="fn">get_feature_names_out</span>(X.columns), dtype=object)[sel.<span class="fn">get_support</span>()]
+imp = (pd.<span class="fn">DataFrame</span>({<span class="string">&quot;特征&quot;</span>: names, <span class="string">&quot;重要性&quot;</span>: mdl.feature_importances_})
+       .<span class="fn">sort_values</span>(<span class="string">&quot;重要性&quot;</span>, ascending=<span class="kw">False</span>).<span class="fn">reset_index</span>(drop=<span class="kw">True</span>))
+<span class="fn">print</span>(imp.<span class="fn">head</span>(<span class="num">10</span>).<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_string</span>(index=<span class="kw">False</span>))
+
+<span class="comment"># ============================================================</span>
+<span class="comment"># 6. 保存</span>
+<span class="comment"># ============================================================</span>
+<span class="fn">show</span>(<span class="string">&quot;6. 保存结果&quot;</span>)
+xlsx_path = os.path.<span class="fn">join</span>(OUT_DIR, <span class="string">&quot;随机森林寻优结果_v2.xlsx&quot;</span>)
+<span class="kw">with</span> pd.<span class="fn">ExcelWriter</span>(xlsx_path, engine=<span class="string">&quot;openpyxl&quot;</span>) <span class="kw">as</span> w:
+    summary.<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_excel</span>(w, sheet_name=<span class="string">&quot;过拟合对比&quot;</span>, index=<span class="kw">False</span>)
+    res[[<span class="string">&quot;rank_test_score&quot;</span>] + KEEP + [<span class="string">&quot;mean_test_score&quot;</span>, <span class="string">&quot;std_test_score&quot;</span>,
+                                      <span class="string">&quot;mean_train_score&quot;</span>, <span class="string">&quot;缺口&quot;</span>]].<span class="fn">round</span>(<span class="num">4</span>) \
+       .<span class="fn">to_excel</span>(w, sheet_name=<span class="string">&quot;阶段1_网格搜索&quot;</span>, index=<span class="kw">False</span>)
+    n_res.<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_excel</span>(w, sheet_name=<span class="string">&quot;阶段2_树数量&quot;</span>, index=<span class="kw">False</span>)
+    imp.<span class="fn">round</span>(<span class="num">4</span>).<span class="fn">to_excel</span>(w, sheet_name=<span class="string">&quot;特征重要性&quot;</span>, index=<span class="kw">False</span>)
+    pd.<span class="fn">DataFrame</span>(cm, index=<span class="fn">list</span>(le.classes_), columns=<span class="fn">list</span>(le.classes_)).<span class="fn">to_excel</span>(
+        w, sheet_name=<span class="string">&quot;混淆矩阵&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;结果表: {xlsx_path}&quot;</span>)
+
+fig, axes = plt.<span class="fn">subplots</span>(<span class="num">1</span>, <span class="num">3</span>, figsize=(<span class="num">16</span>, <span class="num">4.6</span>))
+
+ax = axes[<span class="num">0</span>]
+piv = res.<span class="fn">pivot_table</span>(index=<span class="string">&quot;model__max_depth&quot;</span>, columns=<span class="string">&quot;model__min_samples_leaf&quot;</span>,
+                      values=<span class="string">&quot;mean_test_score&quot;</span>, aggfunc=<span class="string">&quot;mean&quot;</span>)
+piv.<span class="fn">plot</span>(marker=<span class="string">&quot;o&quot;</span>, ax=ax)
+ax.<span class="fn">set_title</span>(<span class="string">&quot;阶段一：max_depth × min_samples_leaf&quot;</span>)
+ax.<span class="fn">set_xlabel</span>(<span class="string">&quot;max_depth&quot;</span>)
+ax.<span class="fn">set_ylabel</span>(<span class="string">&quot;5折平均加权 F1&quot;</span>)
+ax.<span class="fn">grid</span>(alpha=<span class="num">0.3</span>)
+
+ax = axes[<span class="num">1</span>]
+g = res.<span class="fn">groupby</span>(<span class="string">&quot;select__k&quot;</span>)[[<span class="string">&quot;mean_test_score&quot;</span>, <span class="string">&quot;缺口&quot;</span>]].<span class="fn">mean</span>()
+ax.<span class="fn">plot</span>(g.index, g[<span class="string">&quot;mean_test_score&quot;</span>], marker=<span class="string">&quot;o&quot;</span>, label=<span class="string">&quot;交叉验证 F1&quot;</span>)
+ax.<span class="fn">set_xlabel</span>(<span class="string">&quot;选中的交互特征数量 k&quot;</span>)
+ax.<span class="fn">set_ylabel</span>(<span class="string">&quot;F1&quot;</span>)
+ax2 = ax.<span class="fn">twinx</span>()
+ax2.<span class="fn">plot</span>(g.index, g[<span class="string">&quot;缺口&quot;</span>], marker=<span class="string">&quot;s&quot;</span>, ls=<span class="string">&quot;--&quot;</span>, color=<span class="string">&quot;tab:orange&quot;</span>, label=<span class="string">&quot;训练-测试缺口&quot;</span>)
+ax2.<span class="fn">set_ylabel</span>(<span class="string">&quot;缺口&quot;</span>)
+ax.<span class="fn">set_title</span>(<span class="string">&quot;特征数量：精度与缺口的权衡&quot;</span>)
+ax.<span class="fn">grid</span>(alpha=<span class="num">0.3</span>)
+
+ax = axes[<span class="num">2</span>]
+top = imp.<span class="fn">head</span>(<span class="num">8</span>).iloc[::-<span class="num">1</span>]
+ax.<span class="fn">barh</span>([n.<span class="fn">replace</span>(<span class="string">&quot; &quot;</span>, <span class="string">&quot;\n&quot;</span>) <span class="kw">for</span> n <span class="kw">in</span> top[<span class="string">&quot;特征&quot;</span>]], top[<span class="string">&quot;重要性&quot;</span>], color=<span class="string">&quot;#4C78A8&quot;</span>)
+ax.<span class="fn">set_title</span>(<span class="string">&quot;特征重要性 Top8&quot;</span>)
+ax.<span class="fn">tick_params</span>(axis=<span class="string">&quot;y&quot;</span>, labelsize=<span class="num">7</span>)
+ax.<span class="fn">grid</span>(axis=<span class="string">&quot;x&quot;</span>, alpha=<span class="num">0.3</span>)
+
+plt.<span class="fn">tight_layout</span>()
+png_path = os.path.<span class="fn">join</span>(OUT_DIR, <span class="string">&quot;随机森林寻优过程_v2.png&quot;</span>)
+plt.<span class="fn">savefig</span>(png_path, dpi=<span class="num">150</span>, bbox_inches=<span class="string">&quot;tight&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;过程图: {png_path}&quot;</span>)
+
+<span class="fn">show</span>(<span class="string">&quot;结论速览&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  测试集加权 F1 = {test_f1:.4f}（{passed}，要求 &gt; 0.8）&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  训练-测试缺口 = {gap:.4f}，默认参数是 {base_gap:.4f}（过拟合已明显压下来）&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  交叉验证 F1 = {cv_best:.4f}&quot;</span>)
+<span class="fn">print</span>(f<span class="string">&quot;  总耗时 {time.time() - t_all:.1f} 秒&quot;</span>)
+</code></pre></div></details>
+  <div class="gallery"><figure class="card" data-title="线性回归拟合结果" data-desc="第 2 章 · data2"><img loading="lazy" src="assets/ml_001.jpg" alt="线性回归拟合结果"><figcaption class="cap"><b>线性回归拟合结果</b><span>第 2 章 · data2</span></figcaption></figure><figure class="card" data-title="逻辑回归结果" data-desc="第 2 章 · 逻辑回归"><img loading="lazy" src="assets/ml_002.jpg" alt="逻辑回归结果"><figcaption class="cap"><b>逻辑回归结果</b><span>第 2 章 · 逻辑回归</span></figcaption></figure></div>
+</section>
+
+<footer><b>李建科</b> · 西安建筑科技大学华清学院 · 计算机科学与技术<br>建模、清洗代码与机器学习 · 2026</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="上一张">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="下一张">›</button>
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var lb = document.getElementById('lightbox'), img = document.getElementById('lbImg'), cap = document.getElementById('lbCap');
+  var cur = 0;
+  function show(i){
+    cur = (i + cards.length) % cards.length;
+    var c = cards[cur];
+    img.src = c.querySelector('img').src;
+    cap.innerHTML = '<b>' + c.getAttribute('data-title') + '</b><small>' + c.getAttribute('data-desc') + '</small>';
+    lb.classList.add('on');
+  }
+  function close(){ lb.classList.remove('on'); }
+  cards.forEach(function(c,i){ c.addEventListener('click', function(){ show(i); }); });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); show(cur-1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); show(cur+1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') close();
+    if (lb.classList.contains('on') && e.key === 'ArrowLeft') show(cur-1);
+    if (lb.classList.contains('on') && e.key === 'ArrowRight') show(cur+1);
+  });
+  var exp = document.getElementById('expandAll'), col = document.getElementById('collapseAll');
+  if (exp) exp.addEventListener('click', function(){ Array.prototype.forEach.call(document.querySelectorAll('#models details.fold'), function(d){ d.open = true; }); });
+  if (col) col.addEventListener('click', function(){ Array.prototype.forEach.call(document.querySelectorAll('#models details.fold'), function(d){ d.open = false; }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.codfold .copy'), function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var d = btn.closest('details');
+      var txt = d.querySelector('code').innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){ btn.textContent = '已复制'; setTimeout(function(){ btn.textContent = '复制'; }, 1400); });
+      }
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.codebox'), function(box){
+    var pre = box.querySelector('pre');
+    var tog = box.querySelector('.toggle');
+    tog.addEventListener('click', function(){
+      box.classList.toggle('open');
+      tog.textContent = box.classList.contains('open') ? '收起' : '展开';
+    });
+    box.querySelector('.copy').addEventListener('click', function(){
+      var txt = box.querySelector('code').innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){
+          var b = box.querySelector('.copy'); b.textContent = '已复制'; setTimeout(function(){ b.textContent='复制'; }, 1400);
+        });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
