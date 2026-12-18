@@ -76,6 +76,15 @@ h2 em{font-style:normal;font-size:14px;color:var(--teal);margin-left:12px;letter
 .codebox.open pre{max-height:none}
 .codebox pre code{white-space:pre}
 .kw{color:#7fc4ff}.string{color:#9be29b}.comment{color:#77909f;font-style:italic}.num{color:#f0b86e}.fn{color:#ffe08a}
+.embedwrap{background:#050b13;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(5,11,19,.28)}
+.embedbar{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#0a1a28;color:#9cb5c5;font-size:12.5px}
+.embedbar .dot{width:8px;height:8px;border-radius:50%;background:#50e4a5;flex-shrink:0}
+.embedbar .emblink{margin-left:auto;color:#55ead7;text-decoration:none;border:1px solid rgba(85,234,215,.35);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.embedwrap iframe{display:block;width:100%;height:780px;border:0;background:#050b13}
+.embedside{display:flex;align-items:center;gap:16px;margin-top:16px}
+.embedside img{width:96px;height:96px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px}
+.embedside b{display:block;font-size:14px}
+.embedside span{font-size:12.5px;color:var(--muted);word-break:break-all}
 footer{margin-top:48px;padding:42px 22px 54px;text-align:center;color:#7d97a6;font-size:13px;border-top:1px solid var(--line);background:#fff}
 footer b{color:#2b4c5e}
 .lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,23,35,.93);padding:26px}
@@ -94,13 +103,14 @@ footer b{color:#2b4c5e}
   section{padding:44px 16px 4px}
   .gallery{column-width:auto;column-count:1}
   .lb-prev{left:6px}.lb-next{right:6px}
+  .embedwrap iframe{height:560px}
 }
 </style>
 </head>
 <body>
 <nav>
   <div class="brand">李建科 <i>· 模型与代码</i></div>
-  <div class="navlinks"><a href="#clean">清洗代码</a><a href="#models">建模作品</a><a href="#ml">机器学习</a></div>
+  <div class="navlinks"><a href="#clean">清洗代码</a><a href="#system">在线系统</a><a href="#models">建模作品</a><a href="#ml">机器学习</a></div>
 </nav>
 
 <header class="hero">
@@ -938,6 +948,16 @@ FEEDBACK_POOL = [
     <span class="fn">main</span>()
 </code></pre></div></details>
   <div class="gallery"><figure class="card tall" data-title="数据清洗 · 第 1 页" data-desc="DataCleaner：正则抽取数值与单位、去重、时间解析、缺失值按组中位数补齐"><img loading="lazy" src="assets/shot_003.jpg" alt="数据清洗 · 第 1 页"><figcaption class="cap"><b>数据清洗 · 第 1 页</b><span>DataCleaner：正则抽取数值与单位、去重、时间解析、缺失值按组中位数补齐</span></figcaption></figure><figure class="card tall" data-title="数据清洗 · 第 2 页" data-desc="jieba 分词 + 词频词云；按宿舍/时段分组统计"><img loading="lazy" src="assets/shot_004.jpg" alt="数据清洗 · 第 2 页"><figcaption class="cap"><b>数据清洗 · 第 2 页</b><span>jieba 分词 + 词频词云；按宿舍/时段分组统计</span></figcaption></figure><figure class="card tall" data-title="数据清洗 · 第 3 页" data-desc="导出 CSV 并自动生成审计报告"><img loading="lazy" src="assets/shot_005.jpg" alt="数据清洗 · 第 3 页"><figcaption class="cap"><b>数据清洗 · 第 3 页</b><span>导出 CSV 并自动生成审计报告</span></figcaption></figure></div>
+</section>
+
+<section id="system">
+  <div class="sec-head"><h2>绿色金融政策传导诊断系统<em>在线交互</em></h2><div class="count">V9 融合优化版</div></div>
+  <p class="sec-note">128 项政策、30 省面板、892 份问卷汇成一套可点的系统：PSS 检验政策协同是否有效，SGT 诊断政策结构哪里偏弱；四类材料从采集、清洗到有效数据，每一步都能展开。</p>
+  <div class="embedwrap">
+    <div class="embedbar"><span class="dot"></span><span>yueyueyeu811.github.io/green-finance</span><a class="emblink" href="https://yueyueyeu811.github.io/green-finance/" target="_blank" rel="noopener">全屏打开 ↗</a></div>
+    <iframe src="https://yueyueyeu811.github.io/green-finance/" title="绿色金融政策传导诊断系统" loading="lazy"></iframe>
+  </div>
+  <div class="embedside"><img src="assets/green_qr.jpg" alt="扫码打开系统"><div><b>手机扫码看系统</b><span>https://yueyueyeu811.github.io/green-finance/</span></div></div>
 </section>
 
 <section id="models">
